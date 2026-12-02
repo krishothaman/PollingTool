@@ -36,8 +36,26 @@ func Bind(c *gin.Context, req Request) error {
 		return ErrBadJSON
 	}
 	req.Normalize()
-	return binding.Validator.ValidateStruct(req)
+	if err := binding.Validator.ValidateStruct(req); err != nil {
+		return err
+	}
+	if ch, ok := req.(Checker); ok {
+		if fields := ch.Check(); len(fields) > 0 {
+			return &FieldsError{Fields: fields}
+		}
+	}
+	return nil
 }
+
+type Checker interface {
+	Check() map[string]string
+}
+
+type FieldsError struct {
+	Fields map[string]string
+}
+
+func (e *FieldsError) Error() string { return "validation failed" }
 
 func FieldErrors(err error) map[string]string {
 	var verrs validator.ValidationErrors
