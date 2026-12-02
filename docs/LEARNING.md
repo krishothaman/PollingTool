@@ -184,3 +184,45 @@ When it's done: `GET /api/auth/me` returns your user while logged in, and 401 af
 4. Why do login errors never say "email not found"? What is the dummy-hash trick for?
 5. How does the Redis rate limiter work, and why is `INCR` safe with simultaneous requests?
 6. Walk through what `RequireAuth` does when a request arrives (a) with a valid cookie, (b) with no cookie.
+
+## Phase 3 — Polls: validating what people send us
+
+### Two layers of validation
+1. **Struct tags** (`binding:"required,max=8"`). The validator library checks simple, single-field rules automatically.
+2. **`Check()`** runs our own Go code for rules that tags can't express: counting emoji correctly, finding duplicate options, or "Read the Room only works in reveal mode" (a rule that involves two fields).
+
+`Bind` runs them in order: decode JSON → `Normalize()` → tag rules → `Check()`. If the request type has a `Check` method, `Bind` calls it. Go finds out with a **type assertion**, `req.(Checker)`, which asks "does this value also satisfy the `Checker` interface?" When `Check` returns any problems, `Bind` returns a `*FieldsError`, and the handler turns it into:
+```json
+{"error": "validation failed", "fields": {"options": "option 2 must be 1–80 characters"}}
+```
+The frontend can show each message under its own input box.
+
+**Normalize first, then validate.** `"  Go  "` and `"Go"` must count as the same option, so whitespace is collapsed *before* anything is checked. The mode is lowercased, and an empty mode becomes `"live"`.
+
+**Fail closed:** while `Check()` was still a placeholder, it reported an error for every poll. A missing rule blocks everything instead of letting bad data in.
+
+### How `Check()` works
+File: `backend/internal/validation/poll.go`. It returns a `map[string]string` of *field → problem*. An empty map means the poll is valid. Each field gets at most one message, so the UI shows one clear error per input.
+
+| Rule | How it's checked | Why it's written that way |
+|---|---|---|
+| Question 5–200 characters | `utf8.RuneCountInString(r.Question)` | `len()` counts **bytes**: `len("🍕")` is 4. A *rune* is one character, so a 5-emoji question counts as 5, not 20. |
+| 2–6 options | `len(r.Options)` | Here we're counting list items, so `len` is right. |
+| Each option 1–80 characters | rune count per option, `break` at the first bad one | The message uses `i+1` because people count from 1: `"option 2 must be…"`. |
+| No duplicate options | `seen := map[string]bool{}`, keyed by `strings.ToLower(o)` | A map lookup is instant, so there's no need to compare every pair. Lowercasing makes `Go` and `go` duplicates. |
+| Mode is `live` or `reveal` | plain comparison | `Normalize` has already lowercased it and turned `""` into `"live"`. |
+| Read the Room only in reveal mode | `r.ReadTheRoom && r.Mode != "reveal"` | A rule across **two fields**, which struct tags can't express. |
+| Duration is 1, 2, 5, 10 or 30, or not set | `r.DurationMinutes != nil && !slices.Contains(AllowedDurations, *r.DurationMinutes)` | It's a `*int` (a pointer). `nil` means "no countdown", and a plain `int` couldn't tell "not sent" apart from `0`. `*r.DurationMinutes` reads the number the pointer points at. |
+
+The per-option loop only runs if the *number* of options is OK (the `else` branch). With 7 options, the useful message is "must have 2–6 options", not a complaint about option 7.
+
+`fmt.Sprintf("must be %d–%d characters", MinQuestion, MaxQuestion)` builds the message from the constants. If a limit ever changes, the message changes with it.
+
+The test cases in `poll_test.go` are the spec. Each row changes one thing on a valid poll and says which field must complain.
+
+### Explain-it-back
+1. Why does `len("🍕")` give 4? Why does that matter for a 5-character minimum?
+2. Why do we normalize *before* validating?
+3. What does `req.(Checker)` do, and what happens for a request type with no `Check` method?
+4. Why is `DurationMinutes` a `*int` instead of an `int`?
+5. The placeholder `Check()` returned an error for every poll. Why is that safer than returning an empty map?

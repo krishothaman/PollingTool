@@ -19,6 +19,11 @@ func respondBindError(c *gin.Context, err error) {
 		respondError(c, http.StatusBadRequest, err.Error())
 		return
 	}
+	var fe *validation.FieldsError
+	if errors.As(err, &fe) {
+		c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "validation failed", "fields": fe.Fields})
+		return
+	}
 	if fields := validation.FieldErrors(err); fields != nil {
 		c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "validation failed", "fields": fields})
 		return
