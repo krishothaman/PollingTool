@@ -45,7 +45,10 @@ func run() error {
 	defer func() { _ = rdb.Close() }()
 	slog.Info("connected to Redis")
 
-	router := server.NewRouter(server.Deps{Config: cfg, Mongo: mongo, Redis: rdb})
+	router, err := server.New(ctx, server.Deps{Config: cfg, Mongo: mongo, Redis: rdb})
+	if err != nil {
+		return err
+	}
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.Port,
