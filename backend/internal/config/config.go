@@ -16,6 +16,7 @@ type Config struct {
 	RedisURL       string
 	JWTSecret      string
 	FrontendOrigin string
+	ClientIPHeader string
 	Env            string
 }
 
@@ -31,6 +32,7 @@ func Load() (Config, error) {
 		RedisURL:       os.Getenv("REDIS_URL"),
 		JWTSecret:      os.Getenv("JWT_SECRET"),
 		FrontendOrigin: getOrDefault("FRONTEND_ORIGIN", "http://localhost:5173"),
+		ClientIPHeader: os.Getenv("CLIENT_IP_HEADER"),
 		Env:            getOrDefault("APP_ENV", "development"),
 	}
 

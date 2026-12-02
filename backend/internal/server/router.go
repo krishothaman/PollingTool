@@ -6,13 +6,17 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
+	"go.mongodb.org/mongo-driver/v2/bson"
 
 	"github.com/krishothaman/PollingTool/backend/internal/auth"
 	"github.com/krishothaman/PollingTool/backend/internal/config"
 	"github.com/krishothaman/PollingTool/backend/internal/database"
 	"github.com/krishothaman/PollingTool/backend/internal/handlers"
+	"github.com/krishothaman/PollingTool/backend/internal/livestore"
 	"github.com/krishothaman/PollingTool/backend/internal/middleware"
+	"github.com/krishothaman/PollingTool/backend/internal/realtime"
 	"github.com/krishothaman/PollingTool/backend/internal/repository"
+	"github.com/krishothaman/PollingTool/backend/internal/scheduler"
 	"github.com/krishothaman/PollingTool/backend/internal/service"
 	"github.com/krishothaman/PollingTool/backend/internal/validation"
 )
@@ -28,15 +32,19 @@ type Deps struct {
 	Redis  *redis.Client
 }
 
-func New(ctx context.Context, d Deps) (*gin.Engine, error) {
+func New(ctx context.Context, d Deps) (*App, error) {
 	if d.Config.IsProduction() {
 		gin.SetMode(gin.ReleaseMode)
 	}
 	validation.Setup()
 
 	users := repository.NewUserRepository(d.Mongo.DB)
-	if err := users.EnsureIndexes(ctx); err != nil {
-		return nil, err
+	polls := repository.NewPollRepository(d.Mongo.DB)
+	votes := repository.NewVoteRepository(d.Mongo.DB)
+	for _, ensure := range []func(context.Context) error{users.EnsureIndexes, polls.EnsureIndexes, votes.EnsureIndexes} {
+		if err := ensure(ctx); err != nil {
+			return nil, err
+		}
 	}
 
 	tokens := auth.NewTokenManager(d.Config.JWTSecret, sessionTTL)
@@ -44,6 +52,22 @@ func New(ctx context.Context, d Deps) (*gin.Engine, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	live := livestore.New(d.Redis)
+	pollService := service.NewPollService(polls, votes, live)
+	voteService := service.NewVoteService(polls, votes, live, pollService)
+	closer := scheduler.NewCloser(func(ctx context.Context, id string) error {
+		oid, err := bson.ObjectIDFromHex(id)
+		if err != nil {
+			return err
+		}
+		return pollService.CloseByDeadline(ctx, oid)
+	})
+	pollService.SetScheduler(closer)
+	pollHandler := &handlers.PollHandler{Polls: pollService, Votes: voteService}
+	voter := middleware.Voter(d.Config.IsProduction())
+	hub := realtime.NewHub()
+	wsHandler := handlers.NewWSHandler(hub, pollService, live, d.Config.FrontendOrigin)
 
 	health := &handlers.HealthHandler{Mongo: d.Mongo, Redis: d.Redis}
 	authHandler := &handlers.AuthHandler{
@@ -55,6 +79,7 @@ func New(ctx context.Context, d Deps) (*gin.Engine, error) {
 	requireAuth := middleware.RequireAuth(tokens)
 
 	r := gin.New()
+	middleware.TrustClientIP(r, d.Config.ClientIPHeader)
 	r.Use(gin.Logger(), gin.Recovery(), middleware.BodyLimit(maxBodyBytes))
 
 	api := r.Group("/api")
@@ -66,5 +91,18 @@ func New(ctx context.Context, d Deps) (*gin.Engine, error) {
 	authRoutes.POST("/logout", authHandler.Logout)
 	authRoutes.GET("/me", requireAuth, authHandler.Me)
 
-	return r, nil
+	pollRoutes := api.Group("/polls")
+	pollRoutes.POST("", requireAuth, middleware.RateLimit(d.Redis, "create", 20, time.Minute), pollHandler.Create)
+	pollRoutes.GET("/mine", requireAuth, pollHandler.Mine)
+	pollRoutes.GET("/:id", middleware.RateLimit(d.Redis, "view", 120, time.Minute), voter, pollHandler.Get)
+	pollRoutes.POST("/:id/vote", voter,
+		middleware.RateLimitBy(d.Redis, "vote-voter", 10, time.Minute, middleware.VoterIDFrom),
+		middleware.RateLimit(d.Redis, "vote-ip", 600, time.Minute),
+		pollHandler.Vote)
+	pollRoutes.POST("/:id/close", requireAuth, pollHandler.Close)
+	pollRoutes.DELETE("/:id", requireAuth, pollHandler.Delete)
+
+	r.GET("/ws/polls/:id", middleware.RateLimit(d.Redis, "view", 120, time.Minute), wsHandler.Serve)
+
+	return &App{Router: r, Hub: hub, redis: d.Redis, polls: polls, closer: closer}, nil
 }

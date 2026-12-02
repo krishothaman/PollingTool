@@ -20,3 +20,6 @@ Thumbs.db
 
 # Local tool files
 .superpowers/
+
+# Owner's private study notes
+docs/LEARNING.md
