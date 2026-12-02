@@ -96,3 +96,91 @@ browser → Gin router → middleware (Logger, Recovery) → handler → MongoDB
 4. Why do we create the MongoDB and Redis clients once instead of per request?
 5. Explain graceful shutdown. What would go wrong without it during a deploy?
 6. What are a goroutine and a channel, and where does `main.go` use each?
+
+---
+
+## Phase 2 — Login & signup
+
+### Endpoints
+| Method | Path | Protected? | What it does |
+|---|---|---|---|
+| POST | `/api/auth/signup` | rate limited 5/min | create an account, log in |
+| POST | `/api/auth/login` | rate limited 10/min | check the password, log in |
+| POST | `/api/auth/logout` | no | delete the session cookie |
+| GET | `/api/auth/me` | **RequireAuth** | return the logged-in user |
+
+### The layers (each does one job)
+```
+handler (auth.go)        read JSON → validate → call service → set cookie → respond
+service (auth.go)        business rules: hash password, check password, issue token
+repository (users.go)    MongoDB queries only: insert user, find by email/id
+auth/ (password, jwt)    crypto helpers: bcrypt, JWT sign/verify
+validation/              request shapes + rules, turns errors into friendly field messages
+middleware/              runs BEFORE handlers: rate limit, body limit, RequireAuth
+```
+Interview line: *"Handlers know HTTP, services know the rules, repositories know MongoDB. I can change one without touching the others."*
+
+### Passwords: bcrypt
+- We **never store the password**, only a **hash**, which is a one-way scramble. If the database leaks, attackers still don't have the passwords.
+- **bcrypt** is deliberately *slow*: cost 12 is about 250ms per check. That's fine for a single login, but it makes guessing billions of passwords impractical.
+- It adds a random **salt** automatically, so two users with the same password get different hashes.
+- bcrypt only reads the first 72 bytes, so we cap passwords at 72.
+
+### Sessions: JWT in an httpOnly cookie
+A **JWT** (JSON Web Token) is three base64 parts: `header.payload.signature`.
+- The payload holds `sub` (user ID), `iat` (issued at) and `exp` (expires in 7 days).
+- The **signature** is made with our `JWT_SECRET` (HMAC-SHA256). If anyone changes the payload, the signature no longer matches and `Parse` rejects it. Only the server knows the secret, so only the server can create valid tokens.
+- `Parse` also **pins the algorithm** to HS256 and **requires an expiry**. Both block well-known JWT attacks.
+
+The token travels in a **cookie** named `session` with these flags:
+| Flag | Why |
+|---|---|
+| `HttpOnly` | JavaScript can't read it, so an XSS bug can't steal the session |
+| `SameSite=Lax` | the browser won't send it on cross-site POSTs, which blocks CSRF |
+| `Secure` (production) | only sent over HTTPS |
+| `Max-Age` 7 days | matches the token expiry |
+
+Why a cookie and not localStorage? localStorage is readable by any JavaScript on the page; an httpOnly cookie isn't.
+
+### Security details worth mentioning in interviews
+- **Same error for a wrong email and a wrong password** ("invalid email or password"). This stops attackers from discovering which emails are registered (*user enumeration*).
+- **Timing protection:** for an unknown email we still run a bcrypt check against a dummy hash. Otherwise "unknown email" would answer in 1ms and "wrong password" in 250ms, which leaks the same information.
+- **Unique index on `email`** in MongoDB. Even if two signups race, the database rejects the duplicate, and we return 409.
+- **Input normalisation:** emails are lowercased and trimmed, and names have extra spaces collapsed. `Test@X.com` and `test@x.com` are one account.
+- **Unknown JSON fields are rejected.** `{"isAdmin": true}` → 400, so clients can't sneak in fields.
+- **Body limit 1 MB** stops huge request bodies from eating memory.
+- **`json:"-"` on `PasswordHash`** means the hash is never included in any API response.
+
+### Rate limiting with Redis (Redis doing real work #1)
+```
+INCR rl:login:<ip>       → 1, 2, 3 ... (atomic counter)
+EXPIRE rl:login:<ip> 60  → set only on the first hit, so the window is 60s
+count > 10               → 429 Too Many Requests + Retry-After header
+```
+- Why Redis? It's shared by every server instance and it's fast. `INCR` is atomic, so two requests at the same moment can't both read "9".
+- If Redis is down we **fail open** (allow the request and log a warning), so a Redis blip doesn't lock everyone out of login.
+
+### Status codes used
+`200` ok · `201` created · `204` no content · `400` bad input · `401` not logged in / wrong password · `409` email taken · `429` too many requests · `500` our bug (details logged, never sent)
+
+### ✍️ Your task: write `RequireAuth`
+File: `backend/internal/middleware/auth.go`. Right now it returns 501 for everything, which is safe but useless. Middleware runs **before** the handler, and its job is: *"Is this request from a logged-in user? If yes, remember who and continue. If not, stop with 401."*
+
+Steps inside the returned `func(c *gin.Context)`:
+1. Read the cookie: `token, err := c.Cookie(auth.SessionCookie)`. If `err != nil`, nobody is logged in → stop with 401.
+2. Verify the token: `userIDHex, err := tokens.Parse(token)`. On error (fake, tampered or expired) → 401.
+3. Convert the ID string into a MongoDB ID: `bson.ObjectIDFromHex(userIDHex)`. On error → 401.
+4. Store it for the handler: `c.Set(userIDKey, id)`. That's what `UserID(c)` reads later.
+5. Continue to the handler: `c.Next()`.
+
+To stop with 401, use `c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "not logged in"})` and then `return`. *Abort* means no later handler runs.
+
+When it's done: `GET /api/auth/me` returns your user while logged in, and 401 after logout.
+
+### Explain-it-back
+1. Why do we store a bcrypt hash instead of the password? Why is bcrypt being slow a *good* thing?
+2. What stops someone from editing their JWT to change the user ID?
+3. Explain each cookie flag: HttpOnly, SameSite=Lax, Secure.
+4. Why do login errors never say "email not found"? What is the dummy-hash trick for?
+5. How does the Redis rate limiter work, and why is `INCR` safe with simultaneous requests?
+6. Walk through what `RequireAuth` does when a request arrives (a) with a valid cookie, (b) with no cookie.
