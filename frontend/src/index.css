@@ -1,21 +1,183 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif;
 
   --color-base: #0a0a0a;
+  --color-night: #030303;
   --color-surface: #141414;
+  --color-raised: #1c1c1d;
   --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
   --color-ink: #f5f5f5;
+  --color-soft: #c9c6c8;
   --color-muted: #8a8a8a;
+  --color-dim: #4a4749;
+  --color-pill: #ececec;
+  --color-rose: #e8a6b6;
+  --color-rose-deep: #b8687d;
+  --color-mauve: #5b4352;
 
   --radius-card: 1.125rem;
+  --radius-panel: 1.5rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
+  scrollbar-color: #2b2a2b var(--color-night);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  @apply bg-base text-ink font-sans antialiased;
+  @apply bg-night text-ink font-sans antialiased;
+  caret-color: var(--color-rose);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(232 166 182 / 0.32);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-night);
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2a2b;
+  border-radius: 999px;
+  border: 2px solid var(--color-night);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.22;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(36px) scale(0.98);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes flash-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.92);
+  }
+  14% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(232 166 182 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgb(232 166 182 / 0);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-rise {
+  animation: rise 1.2s var(--ease-out-expo) 0.15s both;
+}
+.anim-fade-up {
+  animation: fade-up 0.8s var(--ease-out-expo) both;
+}
+.anim-flash {
+  animation: flash-in 1.7s var(--ease-out-expo) both;
+}
+.anim-panel {
+  animation: panel-in 0.6s var(--ease-out-expo) both;
+}
+.live-dot {
+  animation: pulse-dot 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-rise,
+  .anim-fade-up,
+  .anim-flash,
+  .anim-panel,
+  .live-dot {
+    animation: none;
+  }
+  .anim-flash {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
