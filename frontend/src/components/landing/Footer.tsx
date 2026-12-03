@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { APP_NAME } from '../../config'
 import { Logo } from './Logo'
 import { Container } from './ui'
@@ -38,9 +39,15 @@ export function Footer() {
                 <ul className="mt-4 flex flex-col gap-3">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <a href={l.href} className="text-[13.5px] text-muted transition-colors hover:text-ink">
-                        {l.label}
-                      </a>
+                      {l.href.startsWith('/') ? (
+                        <Link to={l.href} className="text-[13.5px] text-muted transition-colors hover:text-ink">
+                          {l.label}
+                        </Link>
+                      ) : (
+                        <a href={l.href} className="text-[13.5px] text-muted transition-colors hover:text-ink">
+                          {l.label}
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>

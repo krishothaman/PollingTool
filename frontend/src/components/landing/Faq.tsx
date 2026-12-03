@@ -1,5 +1,7 @@
 import { useId, useState } from 'react'
 import { APP_NAME } from '../../config'
+import { Link } from 'react-router'
+import { useCreateHref } from '../../auth/AuthContext'
 import { ArrowRightIcon, ChevronDownIcon } from './icons'
 import { Container, SectionHead } from './ui'
 
@@ -104,11 +106,12 @@ function Item({ q, a }: { q: string; a: string }) {
 }
 
 export function Faq() {
+  const createHref = useCreateHref()
   const [group, setGroup] = useState(0)
   const current = GROUPS[group]
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 bg-night py-24 sm:py-32">
+    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-20 bg-night py-20 sm:py-28">
       <Container>
         <SectionHead
           id="faq-title"
@@ -140,17 +143,23 @@ export function Faq() {
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
                 Create a poll and open the link on your phone. Seeing it live answers most questions.
               </p>
-              <a
-                href="/signup"
+              <Link
+                to={createHref}
                 className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-rose transition-colors hover:text-ink"
               >
                 Try it now
                 <ArrowRightIcon size={14} />
-              </a>
+              </Link>
             </div>
           </div>
 
-          <ul id="faq-panel" role="tabpanel" aria-label={`${current.label} questions`} key={current.id} className="anim-panel flex flex-col gap-3">
+          <ul
+            id="faq-panel"
+            role="tabpanel"
+            aria-label={`${current.label} questions`}
+            key={current.id}
+            className="anim-panel flex flex-col gap-3"
+          >
             {current.items.map((item) => (
               <Item key={item.q} q={item.q} a={item.a} />
             ))}

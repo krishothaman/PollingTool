@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { leaderOf } from '../lib/leader'
 
 export interface DemoOption {
   id: string
@@ -11,22 +12,6 @@ interface DemoState {
   total: number
   leader: string | null
   leaderChanges: number
-}
-
-function leaderOf(counts: Record<string, number>): string | null {
-  let best: string | null = null
-  let max = -1
-  let tied = false
-  for (const [id, n] of Object.entries(counts)) {
-    if (n > max) {
-      max = n
-      best = id
-      tied = false
-    } else if (n === max) {
-      tied = true
-    }
-  }
-  return tied || max <= 0 ? null : best
 }
 
 function initial(options: DemoOption[]): DemoState {

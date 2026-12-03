@@ -1,8 +1,10 @@
 import { Foliage } from './Hills'
 import { HeroDemo } from './HeroDemo'
+import { useCreateHref } from '../../auth/AuthContext'
 import { DuskScene, GhostLink, PillLink } from './ui'
 
 export function Hero() {
+  const createHref = useCreateHref()
   return (
     <DuskScene className="pt-32 sm:pt-40">
       <section id="top" aria-labelledby="hero-title" className="relative">
@@ -25,18 +27,18 @@ export function Hero() {
             className="anim-fade-up mt-9 flex flex-wrap items-center justify-center gap-3"
             style={{ animationDelay: '220ms' }}
           >
-            <PillLink id="primary-cta" href="/signup">
+            <PillLink id="primary-cta" href={createHref}>
               Create a poll
             </PillLink>
             <GhostLink href="#how-it-works">See how it works</GhostLink>
           </div>
         </div>
 
-        <div className="anim-rise relative mx-auto mt-16 max-w-[980px] px-4 pb-16 sm:mt-20 sm:px-6 sm:pb-20">
+        <div className="anim-rise relative mx-auto mt-16 max-w-[980px] px-4 pb-8 sm:mt-20 sm:px-6 sm:pb-12">
           <HeroDemo />
         </div>
 
-        <Foliage className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[190px] w-full sm:h-[250px]" />
+        <Foliage className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[200px] w-full sm:h-[320px]" />
       </section>
     </DuskScene>
   )

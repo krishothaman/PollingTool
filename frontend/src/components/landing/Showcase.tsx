@@ -69,7 +69,7 @@ export function Showcase() {
           role="tablist"
           aria-label="Ways to run a poll"
           onKeyDown={onKey}
-          className="mt-12 flex gap-1 overflow-x-auto rounded-full border border-line bg-surface/70 p-1 [scrollbar-width:none]"
+          className="mt-12 grid grid-cols-2 gap-1 rounded-[22px] border border-line bg-surface/70 p-1 sm:flex sm:rounded-full"
         >
           {TABS.map((t, i) => {
             const selected = i === index
@@ -85,7 +85,7 @@ export function Showcase() {
                 aria-controls={`panel-${t.id}`}
                 tabIndex={selected ? 0 : -1}
                 onClick={() => go(i)}
-                className={`h-10 min-w-[8.5rem] flex-1 shrink-0 rounded-full px-4 text-[13.5px] font-medium transition-colors duration-300 ${
+                className={`h-10 flex-1 rounded-full px-4 text-[13.5px] sm:min-w-[8.5rem] font-medium transition-colors duration-300 ${
                   selected ? 'bg-white/[0.09] text-ink' : 'text-muted hover:text-soft'
                 }`}
               >
@@ -101,7 +101,10 @@ export function Showcase() {
           aria-labelledby={`tab-${tab.id}`}
           className="mt-4 overflow-hidden rounded-panel border border-line"
         >
-          <DuskScene variant={index % 2 === 0 ? 'valley' : 'dunes'} className="flex min-h-[460px] items-center justify-center px-4 py-12 sm:min-h-[540px] sm:px-10">
+          <DuskScene
+            variant={index % 2 === 0 ? 'valley' : 'dunes'}
+            className="flex min-h-[460px] items-center justify-center px-4 py-12 sm:min-h-[540px] sm:px-10"
+          >
             <div key={tab.id} className="anim-panel flex w-full justify-center">
               <Panel tab={tab.id} />
             </div>
