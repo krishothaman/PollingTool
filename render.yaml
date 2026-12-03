@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: pollingtool-api
+    name: poller-api
     runtime: go
     plan: free
     region: singapore
