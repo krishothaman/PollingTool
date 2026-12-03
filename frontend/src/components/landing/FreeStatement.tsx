@@ -9,7 +9,7 @@ const POINTS = [
 
 export function FreeStatement() {
   return (
-    <section aria-labelledby="free-title" className="bg-night py-24 sm:py-32">
+    <section aria-labelledby="free-title" className="bg-night py-20 sm:py-28">
       <Container className="flex flex-col items-center text-center">
         <TwoTone
           id="free-title"

@@ -132,3 +132,60 @@ export const UsersIcon = (p: IconProps) => (
     <path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.9M17.5 14.6c1.6.6 2.7 2.2 3 4.4" />
   </svg>
 )
+
+export const TrashIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4.5 7h15M9.5 7V5.2c0-.7.5-1.2 1.2-1.2h2.6c.7 0 1.2.5 1.2 1.2V7" />
+    <path d="M6.5 7l.8 11.6c.1 1 .9 1.9 2 1.9h5.4c1.1 0 1.9-.9 2-1.9L17.5 7" />
+  </svg>
+)
+
+export const CopyIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.4" />
+    <path d="M15.5 8.5V6.4c0-1.3-1.1-2.4-2.4-2.4H6.4C5.1 4 4 5.1 4 6.4v6.7c0 1.3 1.1 2.4 2.4 2.4h2.1" />
+  </svg>
+)
+
+export const LogOutIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M14 4.5h3.6c1.3 0 2.4 1.1 2.4 2.4v10.2c0 1.3-1.1 2.4-2.4 2.4H14" />
+    <path d="M10 8l-4 4 4 4M6 12h9" />
+  </svg>
+)
+
+export const LockIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="5" y="10.5" width="14" height="10" rx="2.4" />
+    <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+  </svg>
+)
+
+export const StarIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8L12 3.8Z" />
+  </svg>
+)
+
+export const RefreshIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" />
+    <path d="M19.5 4.5v4h-4" />
+  </svg>
+)
+
+export const QrIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="4" y="4" width="6" height="6" rx="1.2" />
+    <rect x="14" y="4" width="6" height="6" rx="1.2" />
+    <rect x="4" y="14" width="6" height="6" rx="1.2" />
+    <path d="M14 14h2.5v2.5M20 14v.01M14 20h.01M17.5 17.5H20V20h-2.5" />
+  </svg>
+)
+
+export const AlertIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.8v4.9M12 16.2v.01" />
+  </svg>
+)

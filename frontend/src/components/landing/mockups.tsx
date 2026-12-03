@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { useDemoVotes, type DemoOption } from '../../hooks/useDemoVotes'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { Digits } from '../ui/Clock'
 import { PollBars } from './PollBars'
 import { CheckIcon, ClockIcon, EyeIcon, EyeOffIcon, SparkIcon } from './icons'
 
@@ -66,7 +67,14 @@ export function LiveCard({ active = true }: { active?: boolean }) {
         Which talk should open the meetup?
       </p>
       <div className="mt-4">
-        <PollBars options={options} counts={counts} total={total} leaderId={leader} youId="a" flashKey={leaderChanges} />
+        <PollBars
+          options={options}
+          counts={counts}
+          total={total}
+          leaderId={leader}
+          youId="a"
+          flashKey={leaderChanges}
+        />
       </div>
       <p className="mt-4 text-[12.5px] text-muted">
         <span className="tabular font-medium text-ink">{total}</span> votes · results update live
@@ -88,9 +96,9 @@ export function RevealOpenCard({ active = true }: { active?: boolean }) {
           <EyeOffIcon size={13} />
           Reveal poll
         </span>
-        <span className="tabular inline-flex items-center gap-1.5 text-[12px] text-soft">
+        <span className="inline-flex items-center gap-1.5 text-[12px] text-soft">
           <ClockIcon size={14} />
-          {clock}
+          <Digits value={clock} />
         </span>
       </div>
       <p className="mt-5 text-[18px] font-medium tracking-[-0.02em] text-ink sm:text-[20px]">
@@ -207,7 +215,14 @@ export function PresenterCard({ active = true }: { active?: boolean }) {
             Are we ready to launch?
           </p>
           <div className="mt-5">
-            <PollBars options={options} counts={counts} total={total} leaderId={leader} flashKey={leaderChanges} size="lg" />
+            <PollBars
+              options={options}
+              counts={counts}
+              total={total}
+              leaderId={leader}
+              flashKey={leaderChanges}
+              size="lg"
+            />
           </div>
           <p className="mt-4 text-[13px] text-muted">
             <span className="tabular font-medium text-ink">{total}</span> votes
@@ -273,8 +288,9 @@ export function VoterPhoneMock() {
     <div className="w-[240px] rounded-[34px] border border-line-strong bg-[#0a090a] p-2.5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
       <div className="rounded-[26px] border border-line bg-[#0f0e0f] px-4 pb-5 pt-3">
         <div className="mx-auto h-1.5 w-14 rounded-full bg-white/10" />
-        <p className="mt-5 text-[11px] text-muted">Friday lunch spot</p>
-        <p className="mt-1 text-[16px] font-medium leading-snug tracking-[-0.02em] text-ink">Where should the team eat?</p>
+        <p className="mt-5 text-[16px] font-medium leading-snug tracking-[-0.02em] text-ink">
+          Where should the team eat?
+        </p>
         <ul className="mt-4 flex flex-col gap-2">
           {['Ramen place', 'Taco truck', 'Salad bar'].map((o) => {
             const on = o === 'Taco truck'

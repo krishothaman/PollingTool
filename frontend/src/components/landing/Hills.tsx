@@ -127,14 +127,14 @@ const RIDGES = {
   front: `${FRONT_EDGE} L1620 700 L-20 700 Z`,
 }
 
-export function Foliage({ className = '' }: { className?: string }) {
+export function Foliage({ className = '', viewBox = '0 0 1600 700' }: { className?: string; viewBox?: string }) {
   const id = useId().replace(/:/g, '')
 
   return (
     <svg
       aria-hidden="true"
       className={className}
-      viewBox="0 0 1600 700"
+      viewBox={viewBox}
       preserveAspectRatio="xMidYMax slice"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -149,7 +149,7 @@ export function Foliage({ className = '' }: { className?: string }) {
           <stop offset="35%" stopColor="#5c3343" />
           <stop offset="100%" stopColor="#1c0f15" />
         </linearGradient>
-        <linearGradient id={`${id}-r3`} x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${id}-r3`} gradientUnits="userSpaceOnUse" x1="0" y1="566" x2="0" y2="660">
           <stop offset="0%" stopColor="#2e1a22" />
           <stop offset="45%" stopColor="#100a0d" />
           <stop offset="100%" stopColor="#030303" />
@@ -168,7 +168,15 @@ export function Foliage({ className = '' }: { className?: string }) {
       <rect x="0" y="470" width="1600" height="120" fill={`url(#${id}-mist)`} filter={`url(#${id}-haze)`} />
       <path d={RIDGES.mid} fill={`url(#${id}-r2)`} />
       <path d={RIDGES.midEdge} fill="none" stroke="#f6d3db" strokeOpacity="0.3" strokeWidth="1.3" />
-      <rect x="0" y="560" width="1600" height="100" fill={`url(#${id}-mist)`} filter={`url(#${id}-haze)`} opacity="0.7" />
+      <rect
+        x="0"
+        y="560"
+        width="1600"
+        height="100"
+        fill={`url(#${id}-mist)`}
+        filter={`url(#${id}-haze)`}
+        opacity="0.7"
+      />
       <path d={RIDGES.front} fill={`url(#${id}-r3)`} />
       <path d={RIDGES.frontEdge} fill="none" stroke="#e8a6b6" strokeOpacity="0.16" strokeWidth="1.1" />
       <rect x="0" y="672" width="1600" height="28" fill="#030303" />

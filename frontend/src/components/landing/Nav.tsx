@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
+import { useAuth } from '../../auth/AuthContext'
 import { Logo } from './Logo'
 import { Container } from './ui'
 
@@ -10,6 +12,7 @@ const LINKS = [
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
+  const { user } = useAuth()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -36,15 +39,18 @@ export function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-4">
-          <a href="/login" className="px-2 text-[13.5px] text-soft transition-colors hover:text-ink">
-            Log in
-          </a>
-          <a
-            href="/signup"
+          <Link
+            to={user ? '/dashboard' : '/login'}
+            className="px-2 text-[13.5px] text-soft transition-colors hover:text-ink"
+          >
+            {user ? 'My polls' : 'Log in'}
+          </Link>
+          <Link
+            to={user ? '/new' : '/signup'}
             className="inline-flex h-9 items-center rounded-full bg-pill px-4 text-[13px] font-medium text-[#0d0b0c] transition-colors hover:bg-white"
           >
             Create a poll
-          </a>
+          </Link>
         </div>
       </Container>
     </header>

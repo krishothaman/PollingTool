@@ -46,7 +46,7 @@ export function IntroStatement() {
   let index = 0
 
   return (
-    <section aria-label={`About ${APP_NAME}`} className="bg-night pb-28 pt-20 sm:pb-40 sm:pt-28">
+    <section aria-label={`About ${APP_NAME}`} className="bg-night pb-20 pt-16 sm:pb-32 sm:pt-24">
       <Container>
         <div ref={ref} className="mx-auto max-w-[820px]">
           {words.map((paragraph, p) => (

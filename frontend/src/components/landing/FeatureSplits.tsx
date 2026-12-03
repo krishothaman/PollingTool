@@ -34,7 +34,10 @@ function Split({
           {note}
         </p>
       </div>
-      <DuskScene variant={variant} className="flex min-h-[380px] items-center justify-center p-6 sm:min-h-[460px] sm:p-10">
+      <DuskScene
+        variant={variant}
+        className="flex min-h-[380px] items-center justify-center p-6 sm:min-h-[460px] sm:p-10"
+      >
         {visual}
       </DuskScene>
     </article>

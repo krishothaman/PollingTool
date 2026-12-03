@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { ArrowRightIcon } from './icons'
 import { HillsBack } from './Hills'
+
+function Anchor({ href, ...rest }: { href: string; id?: string; className: string; children: ReactNode }) {
+  return href.startsWith('/') ? <Link to={href} {...rest} /> : <a href={href} {...rest} />
+}
 
 export function TwoTone({
   first,
@@ -35,25 +40,33 @@ export function PillLink({
   id?: string
 }) {
   return (
-    <a
+    <Anchor
       id={id}
       href={href}
       className={`group inline-flex h-11 items-center gap-2 rounded-full bg-pill pl-5 pr-4 text-[14px] font-medium text-[#0d0b0c] shadow-[inset_0_-1px_0_rgba(0,0,0,0.12),0_8px_24px_-10px_rgba(232,166,182,0.45)] transition-[background-color,box-shadow,transform] duration-300 hover:bg-white hover:shadow-[inset_0_-1px_0_rgba(0,0,0,0.12),0_10px_30px_-8px_rgba(232,166,182,0.6)] active:translate-y-px ${className}`}
     >
       {children}
       <ArrowRightIcon size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
-    </a>
+    </Anchor>
   )
 }
 
-export function GhostLink({ href, children, className = '' }: { href: string; children: ReactNode; className?: string }) {
+export function GhostLink({
+  href,
+  children,
+  className = '',
+}: {
+  href: string
+  children: ReactNode
+  className?: string
+}) {
   return (
-    <a
+    <Anchor
       href={href}
       className={`inline-flex h-11 items-center rounded-full border border-line-strong px-5 text-[14px] font-medium text-soft transition-colors duration-300 hover:border-white/25 hover:text-ink ${className}`}
     >
       {children}
-    </a>
+    </Anchor>
   )
 }
 
@@ -61,7 +74,17 @@ export function Container({ children, className = '' }: { children: ReactNode; c
   return <div className={`mx-auto w-full max-w-[1120px] px-5 sm:px-8 ${className}`}>{children}</div>
 }
 
-export function SectionHead({ id, first, second, aside }: { id: string; first: string; second: string; aside: string }) {
+export function SectionHead({
+  id,
+  first,
+  second,
+  aside,
+}: {
+  id: string
+  first: string
+  second: string
+  aside: string
+}) {
   return (
     <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-end">
       <TwoTone id={id} first={first} second={second} className="text-[2rem] leading-[1.08] sm:text-[2.6rem]" />

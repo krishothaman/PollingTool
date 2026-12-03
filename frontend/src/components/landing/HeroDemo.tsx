@@ -110,8 +110,8 @@ export function HeroDemo() {
               <span>
                 <span className="tabular font-medium text-ink">{total}</span> votes
               </span>
-              <span className="text-dim">·</span>
-              <span>results update as votes land</span>
+              <span className="hidden text-dim sm:inline">·</span>
+              <span className="hidden sm:inline">results update as votes land</span>
               <span className="text-dim">·</span>
               <span className="inline-flex items-center gap-1 text-soft">
                 <LinkIcon size={12} />
@@ -121,7 +121,14 @@ export function HeroDemo() {
           </div>
 
           <div className="mt-5">
-            <PollBars options={options} counts={counts} total={total} leaderId={leader} youId="b" flashKey={leaderChanges} />
+            <PollBars
+              options={options}
+              counts={counts}
+              total={total}
+              leaderId={leader}
+              youId="b"
+              flashKey={leaderChanges}
+            />
           </div>
         </div>
       </div>
