@@ -7,7 +7,7 @@ const TABS = [
   {
     id: 'live',
     label: 'Live polls',
-    caption: 'Everyone watches the bars move as each vote lands. No refresh, ever.',
+    caption: 'Everyone watches the bars move as each vote lands.',
   },
   {
     id: 'reveal',
@@ -62,7 +62,7 @@ export function Showcase() {
           id="showcase-title"
           first="One link."
           second="Every voice in the room."
-          aside="Run an open live poll, keep results under wraps for a big reveal, or turn it into a guessing game. Same link, same code, same instant updates."
+          aside="Run an open live poll, keep results under wraps for a big reveal, or turn it into a guessing game. Voters join all three with the same link or QR code."
         />
 
         <div

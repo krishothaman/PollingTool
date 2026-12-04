@@ -117,7 +117,7 @@ export function Faq() {
           id="faq-title"
           first="Questions,"
           second="answered before you ask."
-          aside="The things people want to know before running their first poll."
+          aside="How voting, reveal polls and voter privacy work."
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-[240px_1fr] md:gap-8">

@@ -34,11 +34,14 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="anim-rise relative mx-auto mt-16 max-w-[980px] px-4 pb-8 sm:mt-20 sm:px-6 sm:pb-12">
+        <Foliage
+          viewBox="0 340 1600 360"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[max(200px,22.5vw)] w-full"
+        />
+
+        <div className="anim-rise relative mx-auto mt-16 max-w-[980px] px-4 pb-14 sm:mt-20 sm:px-6 sm:pb-20">
           <HeroDemo />
         </div>
-
-        <Foliage className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[200px] w-full sm:h-[320px]" />
       </section>
     </DuskScene>
   )

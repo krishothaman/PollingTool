@@ -29,7 +29,7 @@ export function Footer() {
           <div className="max-w-[18rem]">
             <Logo />
             <p className="mt-4 text-[13.5px] leading-relaxed text-muted">
-              Live polls for classrooms, meetups and team calls, with a reveal worth waiting for.
+              Live polls and reveal polls for classrooms, meetups and team calls.
             </p>
           </div>
           <div className="flex gap-16 sm:gap-24">
