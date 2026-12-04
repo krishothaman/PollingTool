@@ -19,12 +19,12 @@ export function ClosingCta() {
           <div>
             <TwoTone
               id="closing-title"
-              first="Your room is"
-              second="one link away."
+              first="Start a poll"
+              second="and share the link."
               className="text-[2.4rem] leading-[1.04] sm:text-[3.4rem]"
             />
             <p className="mt-6 max-w-[26rem] text-pretty text-[16px] leading-relaxed text-soft/85">
-              Create a poll, share it, and watch the answers arrive. It is free, and nobody needs to sign up to vote.
+              Watch the answers arrive on every screen. It is free, and voters never sign up.
             </p>
             <PillLink href={createHref} className="mt-9">
               Create a poll

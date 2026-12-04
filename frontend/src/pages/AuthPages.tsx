@@ -107,9 +107,9 @@ export function LoginPage() {
 
   return (
     <AuthLayout
-      first="Welcome back."
-      second="Your polls are waiting."
-      lead="Log in to create polls, share them with the room and see every vote land live."
+      first="Welcome back,"
+      second="log in to see your polls."
+      lead="Create polls, share them with the room and watch the results update live."
       swap={
         <>
           New here?{' '}
@@ -195,8 +195,8 @@ export function SignupPage() {
 
   return (
     <AuthLayout
-      first="Create your account."
-      second="Your first poll is a minute away."
+      first="Create your account"
+      second="and make your first poll."
       lead="Voters never need an account. You only need one to keep your polls in one place."
       swap={
         <>

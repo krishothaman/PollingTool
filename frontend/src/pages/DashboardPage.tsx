@@ -101,7 +101,7 @@ function Skeleton() {
 const STEPS = [
   { icon: PlusIcon, title: 'Ask', text: 'Write a question and up to six options.' },
   { icon: LinkIcon, title: 'Share', text: 'Send the link or put the QR code on screen.' },
-  { icon: BarsIcon, title: 'Watch', text: 'Votes land on every screen as they are cast.' },
+  { icon: BarsIcon, title: 'Watch', text: 'Results update on every screen while people vote.' },
 ]
 
 function EmptyState() {
