@@ -443,7 +443,7 @@
       "refersTo": "button-primary",
       "description": "Pale pill with rose under-glow; one per view.",
       "html": "<button class=\"ds-btn-primary\">Create poll</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:0;border-radius:9999px;background:var(--color-pill,#ececec);color:#0d0b0c;font:500 14px/1 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 8px 24px -12px rgba(232,166,182,.45);transition:background-color .2s,transform .2s;cursor:pointer}.ds-btn-primary:hover{background:#fff}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-rose,#e8a6b6);outline-offset:3px}"
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border:0;border-radius:9999px;background:var(--color-pill,#ececec);color:#0d0b0c;font:500 14px/1 'Gros Ventre',ui-sans-serif,system-ui,sans-serif;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 8px 24px -12px rgba(232,166,182,.45);transition:background-color .2s,transform .2s;cursor:pointer}.ds-btn-primary:hover{background:#fff}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-rose,#e8a6b6);outline-offset:3px}"
     },
     {
       "name": "Ghost Button",
@@ -451,7 +451,7 @@
       "refersTo": "button-ghost",
       "description": "Secondary actions.",
       "html": "<button class=\"ds-btn-ghost\">Share</button>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:9999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--color-soft,#c9c6c8);font:500 14px/1 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;transition:border-color .2s,color .2s;cursor:pointer}.ds-btn-ghost:hover{border-color:rgba(255,255,255,.25);color:var(--color-ink,#f5f5f5)}.ds-btn-ghost:focus-visible{outline:2px solid var(--color-rose,#e8a6b6);outline-offset:3px}"
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:9999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--color-soft,#c9c6c8);font:500 14px/1 'Gros Ventre',ui-sans-serif,system-ui,sans-serif;transition:border-color .2s,color .2s;cursor:pointer}.ds-btn-ghost:hover{border-color:rgba(255,255,255,.25);color:var(--color-ink,#f5f5f5)}.ds-btn-ghost:focus-visible{outline:2px solid var(--color-rose,#e8a6b6);outline-offset:3px}"
     },
     {
       "name": "Text Input",
@@ -459,7 +459,7 @@
       "refersTo": "input",
       "description": "44px field; rose border and halo on focus.",
       "html": "<input class=\"ds-input\" placeholder=\"Ask the room a question\">",
-      "css": ".ds-input{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f5f5f5;font:400 15px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;transition:border-color .2s,background-color .2s,box-shadow .2s}.ds-input::placeholder{color:#8a8a8a}.ds-input:hover{border-color:rgba(255,255,255,.2)}.ds-input:focus{outline:none;border-color:rgba(232,166,182,.6);background:rgba(255,255,255,.05);box-shadow:0 0 0 3px rgba(232,166,182,.14)}"
+      "css": ".ds-input{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#f5f5f5;font:400 15px 'Gros Ventre',ui-sans-serif,system-ui,sans-serif;transition:border-color .2s,background-color .2s,box-shadow .2s}.ds-input::placeholder{color:#8a8a8a}.ds-input:hover{border-color:rgba(255,255,255,.2)}.ds-input:focus{outline:none;border-color:rgba(232,166,182,.6);background:rgba(255,255,255,.05);box-shadow:0 0 0 3px rgba(232,166,182,.14)}"
     },
     {
       "name": "Live Status Pill",
@@ -467,7 +467,7 @@
       "refersTo": "status-live",
       "description": "Open poll indicator with pulsing dot.",
       "html": "<span class=\"ds-live\"><span class=\"ds-live-dot\"></span>Live</span>",
-      "css": ".ds-live{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;border:1px solid rgba(232,166,182,.3);background:rgba(232,166,182,.1);color:#e8a6b6;font:500 12px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif}.ds-live-dot{width:6px;height:6px;border-radius:9999px;background:#e8a6b6;animation:ds-pulse 2s ease-out infinite}@keyframes ds-pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,166,182,.55)}70%{box-shadow:0 0 0 6px rgba(232,166,182,0)}}@media (prefers-reduced-motion:reduce){.ds-live-dot{animation:none}}"
+      "css": ".ds-live{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:9999px;border:1px solid rgba(232,166,182,.3);background:rgba(232,166,182,.1);color:#e8a6b6;font:500 12px 'Gros Ventre',ui-sans-serif,system-ui,sans-serif}.ds-live-dot{width:6px;height:6px;border-radius:9999px;background:#e8a6b6;animation:ds-pulse 2s ease-out infinite}@keyframes ds-pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,166,182,.55)}70%{box-shadow:0 0 0 6px rgba(232,166,182,0)}}@media (prefers-reduced-motion:reduce){.ds-live-dot{animation:none}}"
     },
     {
       "name": "Chip",
@@ -475,7 +475,7 @@
       "refersTo": "chip",
       "description": "Neutral tabular meta chip.",
       "html": "<span class=\"ds-chip\">128 votes</span>",
-      "css": ".ds-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,.08);color:#c9c6c8;font:500 12px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}"
+      "css": ".ds-chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:9999px;border:1px solid rgba(255,255,255,.08);color:#c9c6c8;font:500 12px 'Gros Ventre',ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}"
     },
     {
       "name": "Vote Option",
@@ -483,7 +483,7 @@
       "refersTo": "vote-option",
       "description": "52px choice row; selected goes rose.",
       "html": "<label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\" checked><span>Tabs</span><i></i></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\"><span>Spaces</span><i></i></label>",
-      "css": ".ds-opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;margin-bottom:10px;padding:12px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#c9c6c8;font:500 15px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background-color .2s}.ds-opt:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}.ds-opt input{position:absolute;opacity:0}.ds-opt i{width:20px;height:20px;border-radius:9999px;border:1px solid rgba(255,255,255,.25)}.ds-opt:has(input:checked){border-color:rgba(232,166,182,.5);background:rgba(232,166,182,.1);color:#f5f5f5}.ds-opt:has(input:checked) i{background:#e8a6b6;border-color:#e8a6b6}.ds-opt:has(input:focus-visible){outline:2px solid #e8a6b6;outline-offset:2px}"
+      "css": ".ds-opt{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;margin-bottom:10px;padding:12px 16px;border-radius:11px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#c9c6c8;font:500 15px 'Gros Ventre',ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,background-color .2s}.ds-opt:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}.ds-opt input{position:absolute;opacity:0}.ds-opt i{width:20px;height:20px;border-radius:9999px;border:1px solid rgba(255,255,255,.25)}.ds-opt:has(input:checked){border-color:rgba(232,166,182,.5);background:rgba(232,166,182,.1);color:#f5f5f5}.ds-opt:has(input:checked) i{background:#e8a6b6;border-color:#e8a6b6}.ds-opt:has(input:focus-visible){outline:2px solid #e8a6b6;outline-offset:2px}"
     },
     {
       "name": "Result Bar",
@@ -491,7 +491,7 @@
       "refersTo": "vote-option",
       "description": "Leader fills with the rose gradient; your row gets a rose border.",
       "html": "<div class=\"ds-bar ds-bar-mine\"><div class=\"ds-fill ds-lead\" style=\"width:64%\"></div><span>Tabs <em>your vote</em></span><b>64%</b></div><div class=\"ds-bar\"><div class=\"ds-fill\" style=\"width:36%\"></div><span>Spaces</span><b>36%</b></div>",
-      "css": ".ds-bar{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:52px;margin-bottom:10px;padding:0 16px;border-radius:11px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.04);color:#c9c6c8;font:500 15px 'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif}.ds-bar span,.ds-bar b{position:relative;font-variant-numeric:tabular-nums}.ds-bar em{font-style:normal;font-size:12px;color:rgba(232,166,182,.9);margin-left:8px}.ds-bar-mine{border-color:rgba(232,166,182,.4)}.ds-fill{position:absolute;inset:0 auto 0 0;border-radius:10px;background:rgba(255,255,255,.12);transition:width .9s cubic-bezier(.16,1,.3,1)}.ds-lead{background:linear-gradient(to right,#7e3f53,#b4657b)}"
+      "css": ".ds-bar{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:52px;margin-bottom:10px;padding:0 16px;border-radius:11px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.04);color:#c9c6c8;font:500 15px 'Gros Ventre',ui-sans-serif,system-ui,sans-serif}.ds-bar span,.ds-bar b{position:relative;font-variant-numeric:tabular-nums}.ds-bar em{font-style:normal;font-size:12px;color:rgba(232,166,182,.9);margin-left:8px}.ds-bar-mine{border-color:rgba(232,166,182,.4)}.ds-fill{position:absolute;inset:0 auto 0 0;border-radius:10px;background:rgba(255,255,255,.12);transition:width .9s cubic-bezier(.16,1,.3,1)}.ds-lead{background:linear-gradient(to right,#7e3f53,#b4657b)}"
     },
     {
       "name": "Scene Panel",
@@ -499,7 +499,7 @@
       "refersTo": "scene-panel",
       "description": "Floating panel over the dusk landscape.",
       "html": "<div class=\"ds-scene\"><div class=\"ds-panel\"><h3>This poll has closed</h3><p>Results stay up for everyone with the link.</p></div></div>",
-      "css": ".ds-scene{padding:48px 24px 0;background:linear-gradient(180deg,#121417 0%,#1c1e23 30%,#352d38 56%,#5f4452 80%,#2b1e26 100%)}.ds-panel{max-width:420px;margin:0 auto;padding:32px 28px 56px;text-align:center;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(12,11,12,.92);backdrop-filter:blur(4px);box-shadow:0 50px 120px -30px rgba(0,0,0,.85),0 12px 30px -12px rgba(0,0,0,.6);font-family:'Schibsted Grotesk',ui-sans-serif,system-ui,sans-serif}.ds-panel h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.025em;color:#f5f5f5}.ds-panel p{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:#8a8a8a}"
+      "css": ".ds-scene{padding:48px 24px 0;background:linear-gradient(180deg,#121417 0%,#1c1e23 30%,#352d38 56%,#5f4452 80%,#2b1e26 100%)}.ds-panel{max-width:420px;margin:0 auto;padding:32px 28px 56px;text-align:center;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(12,11,12,.92);backdrop-filter:blur(4px);box-shadow:0 50px 120px -30px rgba(0,0,0,.85),0 12px 30px -12px rgba(0,0,0,.6);font-family:'Gros Ventre',ui-sans-serif,system-ui,sans-serif}.ds-panel h3{margin:0;font-size:24px;font-weight:500;letter-spacing:-.025em;color:#f5f5f5}.ds-panel p{margin:12px 0 0;font-size:14.5px;line-height:1.6;color:#8a8a8a}"
     }
   ],
   "narrative": {
@@ -507,7 +507,7 @@
     "overview": "A near-black product that steps outside at dusk for the moments people share. The public and audience-facing screens (landing, sign in/up, the voter poll page, the reveal, the presenter view, error and 404) sit in a dusk landscape: a slate-to-mauve sky gradient, layered SVG ridges in plum, mauve and rose, a grain overlay, and on the poll page one star per viewer. The poll panel rests in the ridges; the front ridge overlaps its bottom edge.\n\nThe working screens where a signed-in owner manages polls (dashboard, new poll) stay plain night inside a sidebar shell. No landscape, no stars. Calm tooling, then a scene when the room shows up.",
     "keyCharacteristics": [
       "Near-black ground (`night` #030303), hairline borders in white at 8% and 14%, tonal layering instead of shadows on working screens.",
-      "One self-hosted grotesk (Schibsted Grotesk, 400 to 900), set mostly at weight 500 with negative tracking on headings.",
+      "One self-hosted sans (Gros Ventre, Regular 400 and Semibold for 500 to 600), set mostly at weight 500 with negative tracking on headings.",
       "A pale pill primary button; everything else is ghost or quiet.",
       "Rose (#e8a6b6) is a signal, never decoration.",
       "Every number that changes is tabular."

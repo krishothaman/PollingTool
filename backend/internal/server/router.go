@@ -102,7 +102,7 @@ func New(ctx context.Context, d Deps) (*App, error) {
 	pollRoutes.POST("/:id/close", requireAuth, pollHandler.Close)
 	pollRoutes.DELETE("/:id", requireAuth, pollHandler.Delete)
 
-	r.GET("/ws/polls/:id", middleware.RateLimit(d.Redis, "view", 120, time.Minute), wsHandler.Serve)
+	r.GET("/ws/polls/:id", middleware.RateLimit(d.Redis, "live", 120, time.Minute), wsHandler.Serve)
 
 	return &App{Router: r, Hub: hub, redis: d.Redis, polls: polls, closer: closer}, nil
 }

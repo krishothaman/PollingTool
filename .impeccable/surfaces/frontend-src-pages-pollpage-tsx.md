@@ -19,7 +19,7 @@ seed: seed:e8409210dfa4ee81 (surface roll, user chose "The watching sky", code-l
 
 **THESIS:** the poll card rests in the dusk hills and the audience is the sky above it: every viewer is a star. It refuses the category default of a flat white card with bars on a grey page.
 
-**OWN-WORLD:** the landing's dusk gradient, layered hill ridges and grain; one #0c0b0c/92% panel with a white/14% hairline and 18px radius; Schibsted Grotesk; rose #e8a6b6 only for live state, your vote and the leader; tabular numbers everywhere a count changes.
+**OWN-WORLD:** the landing's dusk gradient, layered hill ridges and grain; one #0c0b0c/92% panel with a white/14% hairline and 18px radius; Gros Ventre; rose #e8a6b6 only for live state, your vote and the leader; tabular numbers everywhere a count changes.
 
 **STORY:** voter lands, sees how many people are here, taps an option (and guesses the room on Read the Room polls), watches their row fill into a bar among everyone else's. Owner sees the same page plus share, close, delete and presenter controls.
 

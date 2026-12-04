@@ -48,6 +48,14 @@ func Load() (Config, error) {
 	if cfg.JWTSecret == "" {
 		missing = append(missing, "JWT_SECRET")
 	}
+	if cfg.IsProduction() {
+		if cfg.OriginSecret == "" {
+			missing = append(missing, "ORIGIN_SECRET")
+		}
+		if cfg.ClientIPHeader == "" {
+			missing = append(missing, "CLIENT_IP_HEADER")
+		}
+	}
 	if len(missing) > 0 {
 		return Config{}, fmt.Errorf("missing required env vars: %s", strings.Join(missing, ", "))
 	}

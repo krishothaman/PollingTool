@@ -30,7 +30,7 @@ related_targets: []
 - **Cards:** #111/#141414 with white/8% hairlines and 18–24px radii.
 - **Headlines:** two-tone, white over muted #8a8a8a.
 - **Buttons:** pale pill (#ececec on dark ink); ghost secondaries.
-- **Type:** Schibsted Grotesk, self-hosted. It replaced Geist, which the detector flags as overused.
+- **Type:** Gros Ventre, self-hosted (CC BY 4.0, credited in the footer). One family for the landing and the app.
 - **Mockups:** dark app chrome with a sidebar.
 
 **STORY:** see it work → understand live vs. reveal and Read the Room → see that it's built for the room (presenter, QR) → doubts answered → create a poll.

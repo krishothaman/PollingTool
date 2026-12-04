@@ -107,6 +107,11 @@ describe('liveReducer', () => {
     expect(s.view?.myVote?.calledIt).toBe(true)
   })
 
+  it('a deleted poll found by a recheck sets deleted', () => {
+    const s = liveReducer(withView(view(), { connection: 'reconnecting' }), { kind: 'deleted' })
+    expect(s.deleted).toBe(true)
+  })
+
   it('deleted sets deleted', () => {
     const s = liveReducer(withView(view()), { kind: 'message', msg: { type: 'deleted' } })
     expect(s.deleted).toBe(true)

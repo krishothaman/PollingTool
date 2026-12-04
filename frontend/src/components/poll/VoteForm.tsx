@@ -9,7 +9,7 @@ import { FormAlert } from '../ui/Field'
 interface VoteFormProps {
   poll: Poll
   onVoted: (view: PollView) => void
-  onStale: () => void
+  onStale: () => Promise<void>
 }
 
 function voteError(err: unknown): string {
@@ -94,10 +94,7 @@ export function VoteForm({ poll, onVoted, onStale }: VoteFormProps) {
     try {
       onVoted(await castVote(poll.id, choice, prediction))
     } catch (err) {
-      if (err instanceof ApiError && (err.status === 403 || err.status === 409 || err.status === 404)) {
-        onStale()
-        return
-      }
+      if (err instanceof ApiError && (err.status === 403 || err.status === 409 || err.status === 404)) await onStale()
       setError(voteError(err))
       setBusy(null)
     }

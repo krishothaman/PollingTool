@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { BarsIcon, LogOutIcon, PlusIcon } from './landing/icons'
 import { Logo, LogoMark } from './landing/Logo'
 import { MyPollsProvider, useMyPolls } from './MyPolls'
+import { APP_NAME } from '../config'
 
 const NAV = [
   { to: '/dashboard', label: 'My polls', icon: BarsIcon },
@@ -104,7 +105,7 @@ function MobileBar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-night/85 backdrop-blur-xl md:hidden">
       <div className="flex h-14 items-center justify-between gap-3 px-4">
-        <Link to="/" aria-label="PollingTool home" className="rounded-lg">
+        <Link to="/" aria-label={`${APP_NAME} home`} className="rounded-lg">
           <LogoMark />
         </Link>
         <nav aria-label="App" className="flex items-center gap-1">
@@ -133,7 +134,7 @@ export function AppShell() {
     <MyPollsProvider>
       <div className="min-h-dvh bg-night md:grid md:grid-cols-[236px_1fr]">
         <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-[#0b0a0b] p-4 md:flex">
-          <Link to="/" aria-label="PollingTool home" className="self-start rounded-lg px-1 py-1">
+          <Link to="/" aria-label={`${APP_NAME} home`} className="self-start rounded-lg px-1 py-1">
             <Logo />
           </Link>
           <nav aria-label="App" className="mt-6 flex flex-col gap-0.5">
