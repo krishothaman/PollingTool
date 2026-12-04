@@ -45,7 +45,7 @@ func TrustClientIP(r *gin.Engine, platformHeader, originSecret string) {
 
 func resolveClientIP(h http.Header, platformHeader, originSecret string) string {
 	if originSecret != "" && subtle.ConstantTimeCompare([]byte(h.Get(originSecretHeader)), []byte(originSecret)) == 1 {
-		if ip := firstIP(h.Get("X-Forwarded-For")); ip != "" {
+		if ip := firstIP(h.Get("X-Real-IP")); ip != "" {
 			return ip
 		}
 	}
