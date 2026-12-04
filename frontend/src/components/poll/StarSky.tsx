@@ -1,45 +1,37 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { layoutStars, type Sky } from '../../lib/stars'
 
 const MAX_STARS = 140
 
-interface Star {
-  x: number
-  y: number
-  size: number
-  alpha: number
-  twinkle: number
-  delay: number
-}
-
-function seeded(text: string) {
-  let h = 2166136261
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619)
-  return () => {
-    h = Math.imul(h ^ (h >>> 15), h | 1)
-    h ^= h + Math.imul(h ^ (h >>> 7), h | 61)
-    return ((h ^ (h >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-function layout(seed: string): Star[] {
-  const rand = seeded(seed)
-  const stars: Star[] = []
-  while (stars.length < MAX_STARS) {
-    const x = 2 + rand() * 96
-    const y = 4 + rand() * 88
-    if (x > 22 && x < 78 && y > 46) continue
-    const r = rand()
-    stars.push({
-      x,
-      y,
-      size: r < 0.5 ? 4 : r < 0.85 ? 5 : 6.5,
-      alpha: 0.6 + rand() * 0.4,
-      twinkle: 3.5 + rand() * 5,
-      delay: rand() * -8,
-    })
-  }
-  return stars.sort((a, b) => Math.hypot(a.x - 50, (a.y - 30) * 1.6) - Math.hypot(b.x - 50, (b.y - 30) * 1.6))
+function useSky(sky: RefObject<HTMLDivElement | null>, caption: RefObject<HTMLDivElement | null>) {
+  const [box, setBox] = useState<Sky | null>(null)
+  useLayoutEffect(() => {
+    const el = sky.current
+    const cap = caption.current
+    if (!el || !cap) return
+    const measure = () => {
+      const b = el.getBoundingClientRect()
+      const c = cap.getBoundingClientRect()
+      const next: Sky = {
+        width: Math.round(b.width),
+        height: Math.round(b.height),
+        keepOut: {
+          left: Math.round(c.left - b.left),
+          top: Math.round(c.top - b.top),
+          right: Math.round(c.right - b.left),
+          bottom: Math.round(c.bottom - b.top),
+        },
+      }
+      setBox((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    ro.observe(cap)
+    return () => ro.disconnect()
+  }, [sky, caption])
+  return box
 }
 
 function useVotePulse(total: number, visible: number) {
@@ -76,13 +68,16 @@ export function StarSky({
   presenter = false,
   className = '',
 }: StarSkyProps) {
-  const stars = useMemo(() => layout(seed), [seed])
-  const visible = Math.min(viewers, MAX_STARS)
+  const skyRef = useRef<HTMLDivElement>(null)
+  const captionRef = useRef<HTMLDivElement>(null)
+  const box = useSky(skyRef, captionRef)
+  const stars = useMemo(() => (box ? layoutStars(seed, box, MAX_STARS) : []), [seed, box])
+  const visible = Math.min(viewers, stars.length)
   const pulse = useVotePulse(total, visible)
   const alone = viewers <= 1
 
   return (
-    <div className={`relative ${className}`}>
+    <div ref={skyRef} className={`relative ${className}`}>
       <div aria-hidden="true" className="absolute inset-0">
         {stars.map((s, i) => {
           const on = i < visible
@@ -90,8 +85,8 @@ export function StarSky({
           const glowing = on && pulse?.index === i
           const size = you ? 9 : s.size
           const style = {
-            left: `${s.x}%`,
-            top: `${s.y}%`,
+            left: s.x,
+            top: s.y,
             width: size,
             height: size,
             opacity: on ? (you ? 1 : s.alpha) : 0,
@@ -110,7 +105,10 @@ export function StarSky({
         })}
       </div>
 
-      <div className="absolute inset-x-0 bottom-5 flex flex-col items-center px-5 text-center sm:bottom-7">
+      <div
+        ref={captionRef}
+        className="absolute inset-x-0 bottom-5 mx-auto flex max-w-[30rem] flex-col items-center px-5 text-center sm:bottom-7"
+      >
         <p
           role="status"
           aria-live="polite"

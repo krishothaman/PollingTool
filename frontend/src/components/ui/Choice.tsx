@@ -83,7 +83,7 @@ export function Switch({
       >
         <span
           aria-hidden="true"
-          className={`absolute top-[3px] size-4 rounded-full bg-ink shadow transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`absolute left-0 top-[3px] size-4 rounded-full bg-ink shadow transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             checked ? 'translate-x-[21px]' : 'translate-x-[3px]'
           }`}
         />
