@@ -52,11 +52,11 @@ export function FeatureSplits() {
           id="features-title"
           first="Set up in seconds."
           second="Run it however you like."
-          aside="Two to six options, a live or reveal poll, and an optional countdown. That is the whole setup."
+          aside="The whole setup is two to six options, a live or reveal poll, and an optional countdown."
         />
         <div className="mt-12 flex flex-col gap-5">
           <Split
-            title="Write a question. Pick a mode. Share."
+            title="Write a question, pick a mode, and share the link."
             body="Choose a live poll when you want the room to watch the bars move, or a reveal poll for suspense. Turn on Read the Room so voters also guess the winner, and set a countdown if you want the poll to close itself."
             note="Closes itself on a countdown"
             noteIcon={ClockIcon}
@@ -66,7 +66,7 @@ export function FeatureSplits() {
           <Split
             flip
             title="Voting takes one tap."
-            body="Voters open the link or scan the code and tap their answer. No app, no account, no waiting. One vote per phone keeps the results honest."
+            body="Voters open the link or scan the code and tap their answer. One vote per phone keeps the results honest."
             note="Works on any phone"
             noteIcon={PhoneIcon}
             visual={<VoterPhoneMock />}

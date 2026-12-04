@@ -83,7 +83,7 @@ export function HeroDemo() {
           </ul>
         </aside>
 
-        <div className="p-4 pb-14 sm:p-6 sm:pb-36">
+        <div className="p-4 pb-5 sm:p-6 sm:pb-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-[12px] text-muted">
               My polls <span className="px-1 text-dim">/</span>

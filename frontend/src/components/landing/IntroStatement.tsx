@@ -4,8 +4,8 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { Container } from './ui'
 
 const PARAGRAPHS = [
-  `${APP_NAME} is a live polling tool for classrooms, meetups and team calls. Share one link, and every vote lands on every screen the moment it is cast. No refresh, no app, no account for voters.`,
-  'And when you want a little suspense, switch to a reveal poll. Results stay hidden until you close it, while everyone guesses what the room will pick.',
+  `${APP_NAME} is a live polling tool for classrooms, meetups and team calls. Votes show up on every screen without anyone refreshing, and voters never need an app or an account.`,
+  'And when you want a little suspense, switch to a reveal poll. Results stay hidden until you close it, and with Read the Room on, voters also guess what the room will pick.',
 ]
 
 export function IntroStatement() {
