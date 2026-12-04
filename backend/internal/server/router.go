@@ -79,7 +79,7 @@ func New(ctx context.Context, d Deps) (*App, error) {
 	requireAuth := middleware.RequireAuth(tokens)
 
 	r := gin.New()
-	middleware.TrustClientIP(r, d.Config.ClientIPHeader)
+	middleware.TrustClientIP(r, d.Config.ClientIPHeader, d.Config.OriginSecret)
 	r.Use(gin.Logger(), gin.Recovery(), middleware.BodyLimit(maxBodyBytes))
 
 	api := r.Group("/api")

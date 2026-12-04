@@ -26,4 +26,6 @@ services:
       - key: FRONTEND_ORIGIN
         sync: false
       - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
+      - key: ORIGIN_SECRET
         sync: false

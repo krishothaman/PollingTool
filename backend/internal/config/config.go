@@ -17,6 +17,7 @@ type Config struct {
 	JWTSecret      string
 	FrontendOrigin string
 	ClientIPHeader string
+	OriginSecret   string
 	Env            string
 }
 
@@ -33,6 +34,7 @@ func Load() (Config, error) {
 		JWTSecret:      os.Getenv("JWT_SECRET"),
 		FrontendOrigin: getOrDefault("FRONTEND_ORIGIN", "http://localhost:5173"),
 		ClientIPHeader: os.Getenv("CLIENT_IP_HEADER"),
+		OriginSecret:   os.Getenv("ORIGIN_SECRET"),
 		Env:            getOrDefault("APP_ENV", "development"),
 	}
 

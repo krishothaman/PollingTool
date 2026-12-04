@@ -25,34 +25,34 @@ colors:
   danger: "#f0908f"
 typography:
   display:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gros Ventre, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.6rem"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gros Ventre, ui-sans-serif, system-ui, sans-serif"
     fontSize: "26px"
     fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "-0.03em"
   title:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gros Ventre, ui-sans-serif, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 500
     letterSpacing: "-0.025em"
   body:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gros Ventre, ui-sans-serif, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
   body-sm:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gros Ventre, ui-sans-serif, system-ui, sans-serif"
     fontSize: "13.5px"
     fontWeight: 400
     lineHeight: 1.4
   label:
-    fontFamily: "Schibsted Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Gros Ventre, ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 500
     fontFeature: "tnum"
@@ -140,7 +140,7 @@ The working screens where a signed-in owner manages polls (dashboard, new poll) 
 
 **Key Characteristics:**
 - Near-black ground (`night` #030303), hairline borders in white at 8% and 14%, tonal layering instead of shadows on working screens.
-- One self-hosted grotesk (Schibsted Grotesk, 400 to 900), set mostly at weight 500 with negative tracking on headings.
+- One self-hosted sans (Gros Ventre, Regular 400 and Semibold for 500 to 600), set mostly at weight 500 with negative tracking on headings.
 - A pale pill primary button; everything else is ghost or quiet.
 - Rose (#e8a6b6) is a signal, never decoration.
 - Every number that changes is tabular.
@@ -168,7 +168,7 @@ The sky is `linear-gradient(180deg, #121417 0%, #1c1e23 30%, #352d38 56%, #5f445
 
 ## Typography
 
-**Font:** Schibsted Grotesk (variable 400 to 900, self-hosted woff2 in `src/assets/fonts`), fallback `ui-sans-serif, system-ui`. One family for everything.
+**Font:** Gros Ventre by Dimitri Antonov / Blue Curve Designstudio (CC BY 4.0, credit in the landing footer). Self-hosted TTF in `src/assets/fonts`: Regular for 400, Semibold for 500 to 600. Fallback `ui-sans-serif, system-ui`. One family for everything.
 
 ### Hierarchy
 - **Display** (500, 2.6rem / 3.6rem / 4.4rem, line-height 1.02, -0.045em): landing hero only. Landing section statements run larger (up to 7 to 9rem for the numeric statement).
