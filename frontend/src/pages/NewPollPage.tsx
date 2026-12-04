@@ -199,7 +199,7 @@ export default function NewPollPage() {
     <PageBody>
       <PageHeader
         title="New poll"
-        description="Ask a question, then share the link. Votes show up the moment they land."
+        description="Ask a question, then share the link. Results update as people vote."
       />
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-14">
         <form onSubmit={submit} noValidate className="flex min-w-0 flex-col gap-9">
@@ -320,7 +320,7 @@ export default function NewPollPage() {
             />
             <p className="text-[13px] leading-snug text-muted">
               {mode === 'live'
-                ? 'Everyone watches the bars move as votes land.'
+                ? 'Everyone watches the bars move as people vote.'
                 : 'Only the vote count shows until you close the poll. Then the room sees the results together.'}
             </p>
             <FieldError>{errors.mode}</FieldError>

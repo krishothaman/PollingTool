@@ -20,8 +20,8 @@ export function Hero() {
             className="anim-fade-up mx-auto mt-6 max-w-[34rem] text-pretty text-[16px] leading-relaxed text-soft/85 sm:text-[17px]"
             style={{ animationDelay: '120ms' }}
           >
-            Share one link and every vote lands on every screen the moment it is cast. Want suspense? Hide the results
-            until the end and let everyone guess what the room will pick.
+            Share one link and every vote lands on every screen the moment it is cast. Or hide the results until
+            the end and let everyone guess what the room will pick.
           </p>
           <div
             className="anim-fade-up mt-9 flex flex-wrap items-center justify-center gap-3"

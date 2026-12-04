@@ -64,7 +64,7 @@ const GROUPS = [
       },
       {
         q: 'How are accounts protected?',
-        a: 'Passwords are never stored, only a strong one-way hash of them, and you stay signed in with a secure cookie that page scripts cannot read.',
+        a: 'Passwords are never stored, only a one-way bcrypt hash of them, and you stay signed in with a secure cookie that page scripts cannot read.',
       },
     ],
   },
@@ -115,8 +115,8 @@ export function Faq() {
       <Container>
         <SectionHead
           id="faq-title"
-          first="Questions,"
-          second="answered before you ask."
+          first="Questions people ask"
+          second="before their first poll."
           aside="How voting, reveal polls and voter privacy work."
         />
 
@@ -139,7 +139,7 @@ export function Faq() {
               ))}
             </div>
             <div className="hidden rounded-[18px] border border-line bg-surface/60 p-5 md:mt-auto md:block">
-              <p className="text-[15px] font-medium text-ink">Still curious?</p>
+              <p className="text-[15px] font-medium text-ink">See it on your phone</p>
               <p className="mt-2 text-[13.5px] leading-relaxed text-muted">
                 Create a poll and open the link on your phone. Seeing it live answers most questions.
               </p>

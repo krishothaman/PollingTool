@@ -50,8 +50,8 @@ export function FeatureSplits() {
       <Container>
         <SectionHead
           id="features-title"
-          first="Set up in seconds."
-          second="Run it however you like."
+          first="Write a question,"
+          second="then pick a mode."
           aside="The whole setup is two to six options, a live or reveal poll, and an optional countdown."
         />
         <div className="mt-12 flex flex-col gap-5">

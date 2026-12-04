@@ -18,7 +18,7 @@ export function FreeStatement() {
           className="text-[2.2rem] leading-[1.06] sm:text-[3rem]"
         />
         <p className="mt-5 max-w-[30rem] text-pretty text-[15px] leading-relaxed text-muted">
-          Only the person running the poll signs in. Everyone else just opens the link and taps.
+          Only the person running the poll signs in. Everyone else opens the link and taps.
         </p>
         <ul className="mt-12 grid w-full max-w-[880px] overflow-hidden rounded-panel border border-line bg-surface/50 sm:grid-cols-3">
           {POINTS.map(({ icon: Icon, text }, i) => (
