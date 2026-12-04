@@ -1,10 +1,13 @@
 package middleware
 
 import (
+	"crypto/subtle"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -21,9 +24,44 @@ end
 return {n, ttl}
 `)
 
-func TrustClientIP(r *gin.Engine, header string) {
+const (
+	originSecretHeader = "X-Origin-Secret"
+	resolvedIPHeader   = "X-Resolved-Client-IP"
+)
+
+func TrustClientIP(r *gin.Engine, platformHeader, originSecret string) {
 	_ = r.SetTrustedProxies(nil)
-	r.TrustedPlatform = header
+	r.TrustedPlatform = resolvedIPHeader
+	r.Use(func(c *gin.Context) {
+		h := c.Request.Header
+		if ip := resolveClientIP(h, platformHeader, originSecret); ip != "" {
+			h.Set(resolvedIPHeader, ip)
+		} else {
+			h.Del(resolvedIPHeader)
+		}
+		h.Del(originSecretHeader)
+	})
+}
+
+func resolveClientIP(h http.Header, platformHeader, originSecret string) string {
+	if originSecret != "" && subtle.ConstantTimeCompare([]byte(h.Get(originSecretHeader)), []byte(originSecret)) == 1 {
+		if ip := firstIP(h.Get("X-Forwarded-For")); ip != "" {
+			return ip
+		}
+	}
+	if platformHeader == "" {
+		return ""
+	}
+	return firstIP(h.Get(platformHeader))
+}
+
+func firstIP(list string) string {
+	first, _, _ := strings.Cut(list, ",")
+	ip := net.ParseIP(strings.TrimSpace(first))
+	if ip == nil {
+		return ""
+	}
+	return ip.String()
 }
 
 func RateLimit(rdb *redis.Client, name string, limit int64, window time.Duration) gin.HandlerFunc {

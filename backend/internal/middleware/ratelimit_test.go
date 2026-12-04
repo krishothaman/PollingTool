@@ -36,26 +36,71 @@ func TestRateLimitHealsKeyWithoutExpiry(t *testing.T) {
 	}
 }
 
-func TestClientIPIgnoresSpoofedForwardedFor(t *testing.T) {
-	gin.SetMode(gin.TestMode)
-	r := gin.New()
-	TrustClientIP(r, "")
-	var got string
-	r.GET("/", func(c *gin.Context) { got = c.ClientIP() })
-	req := httptest.NewRequest(http.MethodGet, "/", nil)
-	req.RemoteAddr = "192.0.2.1:1234"
-	req.Header.Set("X-Forwarded-For", "6.6.6.6")
-	r.ServeHTTP(httptest.NewRecorder(), req)
-	if got != "192.0.2.1" {
-		t.Fatalf("ClientIP = %q, want the socket address", got)
+func TestClientIP(t *testing.T) {
+	const secret = "s3cret-from-the-proxy"
+	cases := []struct {
+		name           string
+		platformHeader string
+		originSecret   string
+		headers        map[string]string
+		want           string
+	}{
+		{
+			name:    "local dev ignores every forwarded header",
+			headers: map[string]string{"X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "6.6.6.7", resolvedIPHeader: "6.6.6.8"},
+			want:    "192.0.2.1",
+		},
+		{
+			name:           "direct traffic uses the platform header",
+			platformHeader: "CF-Connecting-IP",
+			originSecret:   secret,
+			headers:        map[string]string{"CF-Connecting-IP": "203.0.113.7", "X-Forwarded-For": "6.6.6.6, 203.0.113.7"},
+			want:           "203.0.113.7",
+		},
+		{
+			name:           "proxied traffic with the secret uses the first forwarded IP",
+			platformHeader: "CF-Connecting-IP",
+			originSecret:   secret,
+			headers:        map[string]string{originSecretHeader: secret, "X-Forwarded-For": "198.51.100.9, 76.76.21.21", "CF-Connecting-IP": "76.76.21.21"},
+			want:           "198.51.100.9",
+		},
+		{
+			name:           "a wrong secret falls back to the platform header",
+			platformHeader: "CF-Connecting-IP",
+			originSecret:   secret,
+			headers:        map[string]string{originSecretHeader: "guess", "X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "203.0.113.7"},
+			want:           "203.0.113.7",
+		},
+		{
+			name:           "no secret configured never trusts forwarded IPs",
+			platformHeader: "CF-Connecting-IP",
+			headers:        map[string]string{originSecretHeader: "", "X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "203.0.113.7"},
+			want:           "203.0.113.7",
+		},
+		{
+			name:           "garbage in the platform header falls back to the socket",
+			platformHeader: "CF-Connecting-IP",
+			headers:        map[string]string{"CF-Connecting-IP": "not-an-ip", resolvedIPHeader: "6.6.6.8"},
+			want:           "192.0.2.1",
+		},
 	}
 
-	r2 := gin.New()
-	TrustClientIP(r2, "True-Client-IP")
-	r2.GET("/", func(c *gin.Context) { got = c.ClientIP() })
-	req.Header.Set("True-Client-IP", "203.0.113.7")
-	r2.ServeHTTP(httptest.NewRecorder(), req)
-	if got != "203.0.113.7" {
-		t.Fatalf("ClientIP = %q, want the platform header", got)
+	gin.SetMode(gin.TestMode)
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			r := gin.New()
+			TrustClientIP(r, tc.platformHeader, tc.originSecret)
+			var got string
+			r.GET("/", func(c *gin.Context) { got = c.ClientIP() })
+			req := httptest.NewRequest(http.MethodGet, "/", nil)
+			req.RemoteAddr = "192.0.2.1:1234"
+			for k, v := range tc.headers {
+				req.Header.Set(k, v)
+			}
+			r.ServeHTTP(httptest.NewRecorder(), req)
+			if got != tc.want {
+				t.Fatalf("ClientIP = %q, want %q", got, tc.want)
+			}
+		})
 	}
 }
