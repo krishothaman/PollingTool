@@ -74,6 +74,11 @@ export function RevealPanel({
   const guessed = myVote?.predictedOptionId
   const guessText = options.find((o) => o.id === guessed)?.text
   const accuracy = reveal.roomAccuracy === null ? null : Math.round(reveal.roomAccuracy * 100)
+  const winnerText =
+    options
+      .filter((o) => reveal.winners.includes(o.id))
+      .map((o) => o.text)
+      .join(' or ') || 'the winner'
   if (!guessed && accuracy === null) return null
 
   return (
@@ -93,9 +98,11 @@ export function RevealPanel({
       )}
       {accuracy !== null && (
         <p className={`text-soft ${big ? 'text-[20px]' : 'text-[14px]'}`}>
-          <span className="tabular font-medium text-ink">{accuracy}%</span> of the room called it{' '}
-          <span className="tabular text-muted">
-            ({reveal.correctPredictions} of {reveal.totalPredictions} guesses)
+          <span className="tabular font-medium text-ink">{accuracy}%</span> guessed the room would pick{' '}
+          <span className="font-medium text-ink">{winnerText}</span>{' '}
+          <span className="tabular whitespace-nowrap text-muted">
+            ({reveal.correctPredictions} of {reveal.totalPredictions}{' '}
+            {reveal.totalPredictions === 1 ? 'guess' : 'guesses'} right)
           </span>
         </p>
       )}

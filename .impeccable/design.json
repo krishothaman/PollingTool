@@ -352,7 +352,7 @@
       {
         "name": "scene-drop",
         "value": "0 50px 120px -30px rgba(0,0,0,0.85), 0 12px 30px -12px rgba(0,0,0,0.6)",
-        "purpose": "Scene panels floating over the landscape."
+        "purpose": "Scene panels floating over the landscape, and the new-poll preview card."
       },
       {
         "name": "rose-under-glow",
@@ -509,13 +509,13 @@
       "Near-black ground (`night` #030303), hairline borders in white at 8% and 14%, tonal layering instead of shadows on working screens.",
       "One self-hosted sans (Gros Ventre, Regular 400 and Semibold for 500 to 600), set mostly at weight 500 with negative tracking on headings.",
       "A pale pill primary button; everything else is ghost or quiet.",
-      "Rose (#e8a6b6) is a signal, never decoration.",
+      "Rose (#e8a6b6) is a signal, never a fill or generic emphasis.",
       "Every number that changes is tabular."
     ],
     "rules": [
       {
         "name": "The Rose Means You Rule",
-        "body": "Rose marks only live state, your own vote or star, the leader, and keyboard focus. If an element is rose, a viewer should be able to say which of those it is.",
+        "body": "Rose marks live state, your own vote or star, the leader, and keyboard focus. It also marks small \"on\" or \"done\" signals: a switch that is on, the Copied tick, and the read-the-room spark in the new-poll preview. If an element is rose, a viewer should be able to say which of those it is.",
         "section": "colors"
       },
       {
@@ -537,18 +537,18 @@
     "dos": [
       "**Do** put the dusk landscape only on landing, auth, the poll/voter page, reveal, presenter, and error/404 screens.",
       "**Do** keep dashboard and new-poll on plain `night` inside `AppShell`.",
-      "**Do** use rose only for live state, your own vote or star, the leader, and focus.",
+      "**Do** use rose only for live state, your own vote or star, the leader, focus, and small on/done signals.",
       "**Do** use `.tabular` or `Digits` on every changing number.",
       "**Do** build buttons through `buttonClass` and fields through `controlClass`.",
       "**Do** add every new keyframe class to the reduced-motion block in `index.css`."
     ],
     "donts": [
       "**Don't** put ridges, sky gradient, grain or stars on working screens.",
-      "**Don't** use rose for decoration, for on/off states, or for generic emphasis.",
+      "**Don't** use rose for large fills, backgrounds, or generic emphasis.",
       "**Don't** add a second primary button or a colored primary.",
       "**Don't** add eyebrows or uppercase kickers above headings.",
       "**Don't** add a second typeface or a system display face.",
-      "**Don't** add drop shadows to working-screen cards; use tonal layers and hairlines."
+      "**Don't** add drop shadows to working-screen cards (the new-poll preview is the one exception); use tonal layers and hairlines."
     ]
   }
 }

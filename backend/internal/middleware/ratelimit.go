@@ -44,20 +44,35 @@ func TrustClientIP(r *gin.Engine, platformHeader, originSecret string) {
 }
 
 func resolveClientIP(h http.Header, platformHeader, originSecret string) string {
-	if originSecret != "" && subtle.ConstantTimeCompare([]byte(h.Get(originSecretHeader)), []byte(originSecret)) == 1 {
-		if ip := firstIP(h.Get("X-Real-IP")); ip != "" {
-			return ip
-		}
-	}
 	if platformHeader == "" {
 		return ""
 	}
-	return firstIP(h.Get(platformHeader))
+	hop := firstIP(h.Get(platformHeader))
+	if hop != "" && originSecret != "" && subtle.ConstantTimeCompare([]byte(h.Get(originSecretHeader)), []byte(originSecret)) == 1 {
+		if ip := ipBefore(strings.Join(h.Values("X-Forwarded-For"), ","), hop); ip != "" {
+			return ip
+		}
+	}
+	return hop
+}
+
+func ipBefore(list, hop string) string {
+	entries := strings.Split(list, ",")
+	for i := len(entries) - 1; i > 0; i-- {
+		if parseIP(entries[i]) == hop {
+			return parseIP(entries[i-1])
+		}
+	}
+	return ""
 }
 
 func firstIP(list string) string {
 	first, _, _ := strings.Cut(list, ",")
-	ip := net.ParseIP(strings.TrimSpace(first))
+	return parseIP(first)
+}
+
+func parseIP(s string) string {
+	ip := net.ParseIP(strings.TrimSpace(s))
 	if ip == nil {
 		return ""
 	}

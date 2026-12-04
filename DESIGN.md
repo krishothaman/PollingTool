@@ -142,7 +142,7 @@ The working screens where a signed-in owner manages polls (dashboard, new poll) 
 - Near-black ground (`night` #030303), hairline borders in white at 8% and 14%, tonal layering instead of shadows on working screens.
 - One self-hosted sans (Gros Ventre, Regular 400 and Semibold for 500 to 600), set mostly at weight 500 with negative tracking on headings.
 - A pale pill primary button; everything else is ghost or quiet.
-- Rose (#e8a6b6) is a signal, never decoration.
+- Rose (#e8a6b6) is a signal, never a fill or generic emphasis.
 - Every number that changes is tabular.
 
 ## Colors
@@ -164,7 +164,7 @@ Tokens live in `frontend/src/index.css` under `@theme` and surface as Tailwind u
 The sky is `linear-gradient(180deg, #121417 0%, #1c1e23 30%, #352d38 56%, #5f4452 80%, #2b1e26 100%)`. Ridge fills come from `components/landing/Hills.tsx` (valley and dunes variants) and fade into `night` at the bottom. These colors belong to the landscape components; do not reuse them for UI.
 
 ### Named Rules
-**The Rose Means You Rule.** Rose marks only live state, your own vote or star, the leader, and keyboard focus. If an element is rose, a viewer should be able to say which of those it is.
+**The Rose Means You Rule.** Rose marks live state, your own vote or star, the leader, and keyboard focus. It also marks small "on" or "done" signals: a switch that is on, the Copied tick, and the read-the-room spark in the new-poll preview. If an element is rose, a viewer should be able to say which of those it is.
 
 ## Typography
 
@@ -193,10 +193,10 @@ Sizes are written as arbitrary Tailwind values (`text-[13.5px]`); stay within th
 
 ## Elevation & Depth
 
-Working screens are flat: separation is tonal layering plus hairlines. Depth appears in two places only.
+Working screens are flat: separation is tonal layering plus hairlines. The one exception is the new-poll preview card: it shows what voters will see, so it wears the scene drop like a real scene panel.
 
 ### Shadow Vocabulary
-- **Scene drop** (`0 50px 120px -30px rgba(0,0,0,.85), 0 12px 30px -12px rgba(0,0,0,.6)`): scene panels floating over the landscape (`scenePanelClass`). Landing mockups use a lighter version.
+- **Scene drop** (`0 50px 120px -30px rgba(0,0,0,.85), 0 12px 30px -12px rgba(0,0,0,.6)`): scene panels floating over the landscape (`scenePanelClass`) and the new-poll preview card. Landing mockups use a lighter version.
 - **Rose under-glow** (`inset 0 -1px 0 rgba(0,0,0,.12), 0 8px 24px -12px rgba(232,166,182,.45)`): the pale pill primary button.
 - **Focus halo** (`0 0 0 3px rgba(232,166,182,.14)`): focused inputs.
 - **Star glow**: your star carries a soft rose halo; any star briefly blooms (`star-glow`, 1.6s) when a vote lands.
@@ -244,15 +244,15 @@ One easing, `--ease-out-expo` `cubic-bezier(0.16, 1, 0.3, 1)`. Keyframe classes:
 ### Do:
 - **Do** put the dusk landscape only on landing, auth, the poll/voter page, reveal, presenter, and error/404 screens.
 - **Do** keep dashboard and new-poll on plain `night` inside `AppShell`.
-- **Do** use rose only for live state, your own vote or star, the leader, and focus.
+- **Do** use rose only for live state, your own vote or star, the leader, focus, and small on/done signals.
 - **Do** use `.tabular` or `Digits` on every changing number.
 - **Do** build buttons through `buttonClass` and fields through `controlClass`.
 - **Do** add every new keyframe class to the reduced-motion block in `index.css`.
 
 ### Don't:
 - **Don't** put ridges, sky gradient, grain or stars on working screens.
-- **Don't** use rose for decoration, for on/off states, or for generic emphasis.
+- **Don't** use rose for large fills, backgrounds, or generic emphasis.
 - **Don't** add a second primary button or a colored primary.
 - **Don't** add eyebrows or uppercase kickers above headings.
 - **Don't** add a second typeface or a system display face.
-- **Don't** add drop shadows to working-screen cards; use tonal layers and hairlines.
+- **Don't** add drop shadows to working-screen cards (the new-poll preview is the one exception); use tonal layers and hairlines.
