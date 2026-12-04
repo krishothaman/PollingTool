@@ -83,7 +83,7 @@ cd frontend && npm install && npm run dev  # http://localhost:5173
 - **Per-voter rate limits.** Votes are limited to 10 per minute per voter cookie, with a loose 600 per minute per IP. A whole classroom behind one Wi-Fi network can vote without being blocked.
 - **Timers, not polling.** Each countdown is a server timer. A Redis lock (`SET NX`) makes sure only one server instance closes a poll.
 
-**Known limits.** One vote per browser, not per person: a private window or a cleared cookie gets a new vote. IP limits use the real visitor IP: Vercel attaches a secret header to every `/api` request it forwards, and only those requests have their `X-Forwarded-For` trusted. Anything sent straight to Render is counted by Cloudflare's `CF-Connecting-IP`, which callers can't fake. A whole classroom behind one Wi-Fi still shares an IP, so the per-voter limit is the main defense against repeat votes.
+**Known limits.** One vote per browser, not per person: a private window or a cleared cookie gets a new vote. IP limits use the real visitor IP: Vercel attaches a secret header to every `/api` request it forwards, and only those requests have their `X-Real-IP` trusted. (`X-Forwarded-For` is never trusted: Vercel sometimes passes a visitor-written value through.) Anything sent straight to Render is counted by Cloudflare's `CF-Connecting-IP`, which callers can't fake. A whole classroom behind one Wi-Fi still shares an IP, so the per-voter limit is the main defense against repeat votes.
 
 ## Project structure
 

@@ -58,17 +58,24 @@ func TestClientIP(t *testing.T) {
 			want:           "203.0.113.7",
 		},
 		{
-			name:           "proxied traffic with the secret uses the first forwarded IP",
+			name:           "proxied traffic with the secret uses the proxy's real IP, not a forwarded list",
 			platformHeader: "CF-Connecting-IP",
 			originSecret:   secret,
-			headers:        map[string]string{originSecretHeader: secret, "X-Forwarded-For": "198.51.100.9, 76.76.21.21", "CF-Connecting-IP": "76.76.21.21"},
+			headers:        map[string]string{originSecretHeader: secret, "X-Real-IP": "198.51.100.9", "X-Forwarded-For": "6.6.6.6, 198.51.100.9, 76.76.21.21", "CF-Connecting-IP": "76.76.21.21"},
 			want:           "198.51.100.9",
+		},
+		{
+			name:           "proxied traffic without a real IP falls back to the platform header",
+			platformHeader: "CF-Connecting-IP",
+			originSecret:   secret,
+			headers:        map[string]string{originSecretHeader: secret, "X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "76.76.21.21"},
+			want:           "76.76.21.21",
 		},
 		{
 			name:           "a wrong secret falls back to the platform header",
 			platformHeader: "CF-Connecting-IP",
 			originSecret:   secret,
-			headers:        map[string]string{originSecretHeader: "guess", "X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "203.0.113.7"},
+			headers:        map[string]string{originSecretHeader: "guess", "X-Real-IP": "6.6.6.5", "X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "203.0.113.7"},
 			want:           "203.0.113.7",
 		},
 		{
