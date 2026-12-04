@@ -9,6 +9,7 @@ import { LiveCard } from '../components/landing/mockups'
 import { DuskScene, TwoTone } from '../components/landing/ui'
 import { Button } from '../components/ui/Button'
 import { FormAlert, TextField } from '../components/ui/Field'
+import { APP_NAME } from '../config'
 
 function AuthLayout({
   first,
@@ -27,7 +28,7 @@ function AuthLayout({
     <DuskScene className="min-h-dvh">
       <div className="relative z-20 mx-auto flex min-h-dvh w-full max-w-[1120px] flex-col px-5 sm:px-8">
         <header className="flex h-16 items-center justify-between gap-4">
-          <Link to="/" aria-label="PollingTool home" className="rounded-lg">
+          <Link to="/" aria-label={`${APP_NAME} home`} className="rounded-lg">
             <Logo />
           </Link>
           <p className="text-[13.5px] text-soft">{swap}</p>

@@ -6,6 +6,7 @@ import { getPoll } from '../api/polls'
 import { useAuth } from '../auth/AuthContext'
 import { ArrowLeftIcon, ScreenIcon } from '../components/landing/icons'
 import { ConnectionBanner, LiveMeta } from '../components/poll/LiveMeta'
+import { OwnerActions } from '../components/poll/OwnerActions'
 import { PollBackdrop, RidgeStage, SceneMessage, SceneTop, scenePanelClass } from '../components/poll/PollScene'
 import { ResultBars } from '../components/poll/ResultBars'
 import { HiddenTally, RevealPanel } from '../components/poll/RevealPanel'
@@ -167,11 +168,18 @@ function Presenter({ initial }: { initial: PollView }) {
                 {poll.question}
               </h1>
               <p className="mt-3 text-[17px] text-muted lg:text-[19px]">
-                {open
-                  ? poll.mode === 'live'
-                    ? `${plural(view.total, 'vote')} so far`
-                    : 'Results are hidden until voting closes'
-                  : `Final results · ${plural(view.total, 'vote')}`}
+                {open ? (
+                  poll.mode === 'live' ? (
+                    <>
+                      <span className="tabular">{view.total.toLocaleString()}</span>{' '}
+                      {view.total === 1 ? 'vote' : 'votes'} so far
+                    </>
+                  ) : (
+                    'Results are hidden until voting closes'
+                  )
+                ) : (
+                  `Final results · ${plural(view.total, 'vote')}`
+                )}
               </p>
               <div className="mt-9">{body}</div>
             </article>
@@ -192,6 +200,11 @@ function Presenter({ initial }: { initial: PollView }) {
               </span>
               <p className="break-all text-[15px] font-medium text-soft">{url.replace(/^https?:\/\//, '')}</p>
               <p className="text-[13px] text-muted">No account needed</p>
+              {open && (
+                <div className="mt-1 w-full border-t border-line pt-4">
+                  <OwnerActions poll={poll} onClosed={applyView} closeOnly />
+                </div>
+              )}
             </aside>
           </div>
         </RidgeStage>

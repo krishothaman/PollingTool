@@ -106,6 +106,16 @@ body {
   }
 }
 
+@keyframes flash-hold {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes flash-in {
   0% {
     opacity: 0;
@@ -208,13 +218,12 @@ body {
   }
   .anim-rise,
   .anim-fade-up,
-  .anim-flash,
   .anim-panel,
   .live-dot {
     animation: none;
   }
   .anim-flash {
-    opacity: 1;
+    animation: flash-hold 1.7s linear both;
   }
   *,
   *::before,

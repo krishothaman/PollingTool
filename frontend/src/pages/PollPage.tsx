@@ -16,6 +16,7 @@ import { Button, ButtonLink } from '../components/ui/Button'
 import { ModePill } from '../components/ui/Pill'
 import { useCountdown } from '../hooks/useCountdown'
 import { useLeaderFlash } from '../hooks/useLeaderFlash'
+import { APP_NAME } from '../config'
 import { clockTime, plural } from '../lib/format'
 import { leaderOf } from '../lib/leader'
 import { useLivePoll } from '../live/useLivePoll'
@@ -72,7 +73,7 @@ export default function PollPage() {
 function LivePoll({ initial }: { initial: PollView }) {
   const { user } = useAuth()
   const createHref = useCreateHref()
-  const { state, applyView } = useLivePoll(initial.poll.id)
+  const { state, applyView, markDeleted } = useLivePoll(initial.poll.id)
   const [peeking, setPeeking] = useState(false)
   const [ownerVoting, setOwnerVoting] = useState(false)
   const [justVoted, setJustVoted] = useState(false)
@@ -87,14 +88,18 @@ function LivePoll({ initial }: { initial: PollView }) {
   const liveCounts = open && poll.mode === 'live' ? view.counts : undefined
   const flashKey = useLeaderFlash(liveCounts)
 
-  const refresh = useCallback(() => {
-    getPoll(poll.id)
-      .then(applyView)
-      .catch(() => undefined)
-  }, [poll.id, applyView])
+  const refresh = useCallback(
+    () =>
+      getPoll(poll.id)
+        .then(applyView)
+        .catch((err: unknown) => {
+          if (err instanceof ApiError && err.status === 404) markDeleted()
+        }),
+    [poll.id, applyView, markDeleted],
+  )
 
   useEffect(() => {
-    document.title = `${poll.question} · PollingTool`
+    document.title = `${poll.question} · ${APP_NAME}`
   }, [poll.question])
 
   useEffect(() => {

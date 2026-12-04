@@ -13,6 +13,7 @@ export type LiveAction =
   | { kind: 'message'; msg: LiveMessage }
   | { kind: 'view'; view: PollView }
   | { kind: 'connection'; connection: Connection }
+  | { kind: 'deleted' }
 
 export const initialLiveState: LiveState = { view: null, viewers: 0, connection: 'connecting', deleted: false }
 
@@ -24,6 +25,8 @@ export function liveReducer(state: LiveState, action: LiveAction): LiveState {
       return { ...state, view: mergeView(state.view, action.view) }
     case 'message':
       return applyMessage(state, action.msg)
+    case 'deleted':
+      return { ...state, deleted: true }
   }
 }
 

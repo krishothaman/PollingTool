@@ -8,7 +8,13 @@ import { Button } from '../ui/Button'
 
 type Confirming = 'close' | 'delete' | null
 
-export function OwnerActions({ poll, onClosed }: { poll: Poll; onClosed: (view: PollView) => void }) {
+interface OwnerActionsProps {
+  poll: Poll
+  onClosed: (view: PollView) => void
+  closeOnly?: boolean
+}
+
+export function OwnerActions({ poll, onClosed, closeOnly = false }: OwnerActionsProps) {
   const navigate = useNavigate()
   const [confirming, setConfirming] = useState<Confirming>(null)
   const [busy, setBusy] = useState(false)
@@ -38,7 +44,7 @@ export function OwnerActions({ poll, onClosed }: { poll: Poll; onClosed: (view: 
       <div
         role="group"
         aria-label={closing ? 'Confirm closing' : 'Confirm delete'}
-        className="anim-panel flex flex-wrap items-center gap-3"
+        className={`anim-panel flex flex-wrap items-center gap-3 ${closeOnly ? 'justify-center' : ''}`}
       >
         <p className="mr-auto text-[14px] text-soft">
           {closing
@@ -60,23 +66,27 @@ export function OwnerActions({ poll, onClosed }: { poll: Poll; onClosed: (view: 
     )
   }
 
+  if (closeOnly && poll.status !== 'open') return null
+
   return (
-    <div className="flex flex-wrap items-center gap-2.5">
+    <div className={`flex flex-wrap items-center gap-2.5 ${closeOnly ? 'justify-center' : ''}`}>
       {poll.status === 'open' && (
         <Button variant="ghost" size="sm" onClick={() => setConfirming('close')}>
           <LockIcon size={14} />
           Close voting
         </Button>
       )}
-      <Button
-        variant="quiet"
-        size="sm"
-        onClick={() => setConfirming('delete')}
-        className="ml-auto text-muted hover:text-danger"
-      >
-        <TrashIcon size={15} />
-        Delete
-      </Button>
+      {!closeOnly && (
+        <Button
+          variant="quiet"
+          size="sm"
+          onClick={() => setConfirming('delete')}
+          className="ml-auto text-muted hover:text-danger"
+        >
+          <TrashIcon size={15} />
+          Delete
+        </Button>
+      )}
     </div>
   )
 }
