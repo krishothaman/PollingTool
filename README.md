@@ -2,7 +2,7 @@
 
 A live polling tool. A signed-in host creates a poll and shares the link or QR code. The audience votes from their phones without an account, and every open screen updates in real time with no refresh.
 
-**Live:** `https://<app>.vercel.app` (link added after deploy)
+**Live:** https://pollerapp.vercel.app
 
 ## Features
 
