@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 
 	"github.com/krishothaman/PollingTool/backend/internal/livestore"
 	"github.com/krishothaman/PollingTool/backend/internal/models"
@@ -16,6 +17,7 @@ import (
 )
 
 type fixture struct {
+	db    *mongo.Database
 	polls *repository.PollRepository
 	votes *repository.VoteRepository
 	live  *livestore.Store
@@ -28,6 +30,7 @@ func newFixture(t *testing.T) *fixture {
 	ctx := context.Background()
 	db := testutil.Mongo(t)
 	f := &fixture{
+		db:    db,
 		polls: repository.NewPollRepository(db),
 		votes: repository.NewVoteRepository(db),
 		live:  livestore.New(testutil.Redis(t)),
@@ -207,4 +210,37 @@ func TestListMineAndDelete(t *testing.T) {
 	if _, ok, _ := f.live.GetTally(ctx, p.ID.Hex()); ok {
 		t.Fatal("redis keys left behind")
 	}
+}
+
+func TestCreateCapsOpenPollsPerOwner(t *testing.T) {
+	f := newFixture(t)
+	ctx := context.Background()
+	full := make([]any, MaxOpenPolls)
+	var first bson.ObjectID
+	for i := range full {
+		id := bson.NewObjectID()
+		if i == 0 {
+			first = id
+		}
+		full[i] = models.Poll{ID: id, OwnerID: f.owner, Question: "Filler?", Options: []models.Option{{ID: "a", Text: "A"}, {ID: "b", Text: "B"}}, Mode: models.ModeLive, Status: models.StatusOpen, CreatedAt: time.Now()}
+	}
+	if _, err := f.db.Collection("polls").InsertMany(ctx, full); err != nil {
+		t.Fatal(err)
+	}
+
+	req := liveReq()
+	req.Normalize()
+	if _, err := f.svc.Create(ctx, f.owner, req); !errors.Is(err, ErrTooManyOpenPolls) {
+		t.Fatalf("create past the cap: err = %v, want ErrTooManyOpenPolls", err)
+	}
+	other, err := f.svc.Create(ctx, bson.NewObjectID(), req)
+	if err != nil {
+		t.Fatalf("another owner is not affected: %v", err)
+	}
+	t.Cleanup(func() { _ = f.live.DeleteAll(context.Background(), other.ID.Hex()) })
+
+	if _, err := f.polls.MarkClosed(ctx, first, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	f.create(t, liveReq())
 }

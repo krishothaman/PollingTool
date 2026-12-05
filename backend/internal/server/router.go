@@ -87,12 +87,18 @@ func New(ctx context.Context, d Deps) (*App, error) {
 
 	authRoutes := api.Group("/auth")
 	authRoutes.POST("/signup", middleware.RateLimit(d.Redis, "signup", 5, time.Minute), authHandler.Signup)
-	authRoutes.POST("/login", middleware.RateLimit(d.Redis, "login", 10, time.Minute), authHandler.Login)
+	authRoutes.POST("/login",
+		middleware.RateLimit(d.Redis, "login", 10, time.Minute),
+		middleware.RateLimitBy(d.Redis, "login-account", 10, time.Minute, handlers.LoginAccountKey),
+		authHandler.Login)
 	authRoutes.POST("/logout", authHandler.Logout)
 	authRoutes.GET("/me", requireAuth, authHandler.Me)
 
 	pollRoutes := api.Group("/polls")
-	pollRoutes.POST("", requireAuth, middleware.RateLimit(d.Redis, "create", 20, time.Minute), pollHandler.Create)
+	pollRoutes.POST("", requireAuth,
+		middleware.RateLimit(d.Redis, "create", 20, time.Minute),
+		middleware.RateLimitBy(d.Redis, "create-user", 20, time.Minute, middleware.UserKey),
+		pollHandler.Create)
 	pollRoutes.GET("/mine", requireAuth, pollHandler.Mine)
 	pollRoutes.GET("/:id", middleware.RateLimit(d.Redis, "view", 120, time.Minute), voter, pollHandler.Get)
 	pollRoutes.POST("/:id/vote", voter,

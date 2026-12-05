@@ -67,6 +67,10 @@ func (h *PollHandler) Create(c *gin.Context) {
 		return
 	}
 	p, err := h.Polls.Create(c.Request.Context(), owner, req)
+	if errors.Is(err, service.ErrTooManyOpenPolls) {
+		respondError(c, http.StatusConflict, err.Error())
+		return
+	}
 	if err != nil {
 		respondInternal(c, err)
 		return

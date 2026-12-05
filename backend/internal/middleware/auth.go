@@ -33,6 +33,11 @@ func RequireAuth(tokens *auth.TokenManager) gin.HandlerFunc {
 	}
 }
 
+func UserKey(c *gin.Context) string {
+	id, _ := UserID(c)
+	return id.Hex()
+}
+
 func UserID(c *gin.Context) (bson.ObjectID, bool) {
 	v, ok := c.Get(userIDKey)
 	if !ok {
