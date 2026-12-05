@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
-import { BarsIcon, LogOutIcon, PlusIcon } from './landing/icons'
+import { BarsIcon, ChartIcon, LogOutIcon, PlusIcon } from './landing/icons'
 import { Logo, LogoMark } from './landing/Logo'
 import { MyPollsProvider, useMyPolls } from './MyPolls'
 import { APP_NAME } from '../config'
@@ -9,10 +9,11 @@ import { APP_NAME } from '../config'
 const NAV = [
   { to: '/dashboard', label: 'My polls', icon: BarsIcon },
   { to: '/new', label: 'New poll', icon: PlusIcon },
+  { to: '/analytics', label: 'Analytics', icon: ChartIcon },
 ]
 
 const navItem = ({ isActive }: { isActive: boolean }) =>
-  `flex h-9 items-center gap-2.5 rounded-[10px] px-2.5 text-[13.5px] transition-colors duration-200 ${
+  `flex h-9 items-center gap-2.5 rounded-[10px] px-2 text-[13px] transition-colors md:px-2.5 md:text-[13.5px] duration-200 ${
     isActive ? 'bg-white/[0.07] text-ink' : 'text-muted hover:bg-white/[0.04] hover:text-ink'
   }`
 
@@ -108,7 +109,7 @@ function MobileBar() {
         <Link to="/" aria-label={`${APP_NAME} home`} className="rounded-lg">
           <LogoMark />
         </Link>
-        <nav aria-label="App" className="flex items-center gap-1">
+        <nav aria-label="App" className="flex items-center gap-0.5">
           {NAV.map(({ to, label }) => (
             <NavLink key={to} to={to} className={navItem}>
               {label}

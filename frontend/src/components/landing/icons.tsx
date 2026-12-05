@@ -80,6 +80,12 @@ export const BarsIcon = (p: IconProps) => (
   </svg>
 )
 
+export const ChartIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 20h16M5 15.5l4.5-4.5 3.5 3.5 6-6.5" />
+  </svg>
+)
+
 export const GridIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
