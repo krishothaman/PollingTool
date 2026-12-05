@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { AppShell } from './components/AppShell'
 import { RequireLogin } from './components/RequireLogin'
+import AnalyticsPage from './pages/AnalyticsPage'
 import { LoginPage, SignupPage } from './pages/AuthPages'
 import DashboardPage from './pages/DashboardPage'
 import LandingPage from './pages/LandingPage'
@@ -35,6 +36,7 @@ export default function App() {
         >
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/new" element={<NewPollPage />} />
+          <Route path="/analytics" element={<AnalyticsPage />} />
         </Route>
         <Route path="/p/:id" element={<PollPage />} />
         <Route
