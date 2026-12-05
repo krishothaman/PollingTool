@@ -200,11 +200,16 @@ function Presenter({ initial }: { initial: PollView }) {
               </span>
               <p className="break-all text-[15px] font-medium text-soft">{url.replace(/^https?:\/\//, '')}</p>
               <p className="text-[13px] text-muted">No account needed</p>
-              {open && (
-                <div className="mt-1 w-full border-t border-line pt-4">
+              <div className="mt-1 w-full border-t border-line pt-4">
+                {open ? (
                   <OwnerActions poll={poll} onClosed={applyView} closeOnly />
-                </div>
-              )}
+                ) : (
+                  <ButtonLink to="/dashboard" variant="ghost" size="sm">
+                    <ArrowLeftIcon size={14} />
+                    Back to my polls
+                  </ButtonLink>
+                )}
+              </div>
             </aside>
           </div>
         </RidgeStage>

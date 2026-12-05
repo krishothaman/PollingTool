@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router'
 import { ApiError } from '../api/client'
 import { getPoll } from '../api/polls'
 import { useAuth, useCreateHref } from '../auth/AuthContext'
-import { ArrowRightIcon, CheckIcon, SparkIcon } from '../components/landing/icons'
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, SparkIcon } from '../components/landing/icons'
 import { ConnectionBanner, LiveMeta } from '../components/poll/LiveMeta'
 import { OwnerActions } from '../components/poll/OwnerActions'
 import { PollBackdrop, RidgeStage, SceneMessage, SceneTop, scenePanelClass } from '../components/poll/PollScene'
@@ -263,6 +263,12 @@ function LivePoll({ initial }: { initial: PollView }) {
               <Button variant="ghost" size="sm" className="mt-5" onClick={() => setPeeking(false)}>
                 Back to voting
               </Button>
+            )}
+            {!open && user && (
+              <ButtonLink to="/dashboard" variant="ghost" size="sm" className="mt-6">
+                <ArrowLeftIcon size={14} />
+                Back to my polls
+              </ButtonLink>
             )}
 
             {isOwner && (
