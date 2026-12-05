@@ -1,7 +1,12 @@
 package handlers
 
 import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -63,6 +68,18 @@ func (h *AuthHandler) Login(c *gin.Context) {
 
 	h.setSession(c, token)
 	c.JSON(http.StatusOK, gin.H{"user": user})
+}
+
+func LoginAccountKey(c *gin.Context) string {
+	body, err := io.ReadAll(c.Request.Body)
+	c.Request.Body = io.NopCloser(bytes.NewReader(body))
+	var req validation.LoginRequest
+	if err != nil || json.Unmarshal(body, &req) != nil {
+		return "unreadable"
+	}
+	req.Normalize()
+	sum := sha256.Sum256([]byte(req.Email))
+	return hex.EncodeToString(sum[:16])
 }
 
 func (h *AuthHandler) Logout(c *gin.Context) {

@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"time"
 
@@ -14,7 +15,10 @@ import (
 	"github.com/krishothaman/PollingTool/backend/internal/validation"
 )
 
-const closedKeysTTL = 7 * 24 * time.Hour
+const (
+	closedKeysTTL = 7 * 24 * time.Hour
+	MaxOpenPolls  = 50
+)
 
 var (
 	ErrPollNotFound         = errors.New("poll not found")
@@ -23,6 +27,7 @@ var (
 	ErrInvalidOption        = errors.New("is not an option in this poll")
 	ErrInvalidPrediction    = errors.New("prediction is not an option in this poll")
 	ErrPredictionNotAllowed = errors.New("is not allowed for this poll")
+	ErrTooManyOpenPolls     = fmt.Errorf("you already have %d open polls; close one before creating another", MaxOpenPolls)
 )
 
 type Scheduler interface {
@@ -91,6 +96,13 @@ func optionIDs(p *models.Poll) []string {
 }
 
 func (s *PollService) Create(ctx context.Context, ownerID bson.ObjectID, req validation.CreatePollRequest) (*models.Poll, error) {
+	open, err := s.polls.CountOpenByOwner(ctx, ownerID)
+	if err != nil {
+		return nil, err
+	}
+	if open >= MaxOpenPolls {
+		return nil, ErrTooManyOpenPolls
+	}
 	now := time.Now().UTC()
 	p := &models.Poll{
 		OwnerID:     ownerID,

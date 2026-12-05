@@ -2,6 +2,7 @@ package repository
 
 import (
 	"context"
+	"crypto/rand"
 	"errors"
 	"time"
 
@@ -29,13 +30,23 @@ func (r *PollRepository) EnsureIndexes(ctx context.Context) error {
 	return err
 }
 
+func newPollID() bson.ObjectID {
+	var id bson.ObjectID
+	_, _ = rand.Read(id[:])
+	return id
+}
+
 func (r *PollRepository) Create(ctx context.Context, p *models.Poll) error {
-	res, err := r.col.InsertOne(ctx, p)
-	if err != nil {
+	p.ID = newPollID()
+	if _, err := r.col.InsertOne(ctx, p); err != nil {
+		p.ID = bson.ObjectID{}
 		return err
 	}
-	p.ID = res.InsertedID.(bson.ObjectID)
 	return nil
+}
+
+func (r *PollRepository) CountOpenByOwner(ctx context.Context, ownerID bson.ObjectID) (int64, error) {
+	return r.col.CountDocuments(ctx, bson.D{{Key: "ownerId", Value: ownerID}, {Key: "status", Value: models.StatusOpen}})
 }
 
 func (r *PollRepository) FindByID(ctx context.Context, id bson.ObjectID) (*models.Poll, error) {
